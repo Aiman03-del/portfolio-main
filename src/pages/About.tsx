@@ -71,10 +71,10 @@ function StartPill({ className = "" }: { className?: string }) {
   return (
     <Link
       to="/contact"
-      className={`inline-flex items-center gap-4 rounded-full bg-[#ff4d1f] py-1.5 pr-1.5 pl-6 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5 ${className}`}
+      className={`inline-flex items-center gap-4 rounded-full bg-orange py-1.5 pr-1.5 pl-6 text-[15px] font-medium text-white transition-transform hover:-translate-y-0.5 ${className}`}
     >
       Start a project
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#ff4d1f]">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-orange">
         <ArrowRight className="h-4.5 w-4.5" />
       </span>
     </Link>
@@ -484,7 +484,7 @@ export default function About() {
             lines={[
               "Tell me about the",
               <>
-                website <span className="text-[#ff4d1f]">you need.</span>
+                website <span className="text-orange">you need.</span>
               </>,
             ]}
             className="text-[clamp(2.8rem,5vw,4.8rem)] leading-[1.02] font-semibold tracking-[-0.04em]"

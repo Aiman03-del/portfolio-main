@@ -59,7 +59,7 @@ export default function Loader() {
     >
       <div className="flex items-center justify-between px-6 pt-6 sm:px-10">
         <p className="mono-label flex items-center gap-2.5">
-          <span className="h-2 w-2 rounded-full bg-[#f96d00]" />
+          <span className="h-2 w-2 rounded-full bg-orange" />
           Portfolio
         </p>
         <p className="mono-label text-white/70">
@@ -88,7 +88,7 @@ export default function Loader() {
       <div className="px-6 pb-8 sm:px-10">
         <div className="h-px w-full bg-white/20">
           <div
-            className="h-full origin-left bg-[#f96d00]"
+            className="h-full origin-left bg-orange"
             style={{ transform: `scaleX(${pct / 100})` }}
           />
         </div>

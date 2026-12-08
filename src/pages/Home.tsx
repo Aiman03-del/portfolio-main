@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import WhatsAppForm from "../components/WhatsAppForm";
 import SEO from "../components/SEO";
+import { ACCENT_THEMES, getStoredAccentTheme, setAccentTheme } from "../lib/theme";
 
 const CV_URL = "/Aiman-Uddin-Siam-CV.pdf";
 
@@ -39,6 +40,41 @@ function PillButton({
         <ArrowRight className="h-3.5 w-3.5" />
       </span>
     </a>
+  );
+}
+
+function ThemeDots() {
+  const [activeId, setActiveId] = useState(() => getStoredAccentTheme().id);
+  return (
+    <div
+      className="absolute top-1/2 right-3 z-30 flex -translate-y-1/2 flex-col items-center gap-2 rounded-full border border-line/70 bg-white/75 px-1.5 py-2.5 shadow-sm backdrop-blur-sm sm:right-4"
+      role="group"
+      aria-label="Theme color"
+    >
+      <span className="font-mono text-[8px] tracking-[0.22em] text-grey uppercase [writing-mode:vertical-rl]">
+        Theme
+      </span>
+      {ACCENT_THEMES.map((theme) => {
+        const active = theme.id === activeId;
+        return (
+          <button
+            key={theme.id}
+            type="button"
+            title={`${theme.name} theme`}
+            aria-label={`${theme.name} theme`}
+            aria-pressed={active}
+            onClick={() => {
+              setAccentTheme(theme);
+              setActiveId(theme.id);
+            }}
+            className={`h-[18px] w-[18px] rounded-full transition-transform hover:scale-110 ${
+              active ? "scale-110 ring-2 ring-ink/70 ring-offset-2 ring-offset-white" : ""
+            }`}
+            style={{ backgroundColor: theme.accent }}
+          />
+        );
+      })}
+    </div>
   );
 }
 
@@ -706,7 +742,8 @@ export default function Home() {
           </div>
 
           {/* Right: cream panel */}
-          <div className="hero-panel m-2.5 flex flex-col rounded-[20px] bg-cream-light p-6 lg:m-3 lg:ml-0 lg:p-7">
+          <div className="hero-panel relative m-2.5 flex flex-col rounded-[20px] bg-cream-light p-6 pr-12 sm:pr-14 lg:m-3 lg:ml-0 lg:p-7 lg:pr-14">
+            <ThemeDots />
             <nav className="flex items-center justify-end gap-6 text-[13px] font-medium">
               <Link to="/projects" className="hover:text-orange">Work</Link>
               <Link to="/about" className="hover:text-orange">About</Link>
