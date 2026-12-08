@@ -18,130 +18,6 @@ const WHATSAPP = "https://wa.me/8801538288739";
 const now = () =>
   new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 
-type Lang = "en" | "bn" | "banglish";
-function detectLang(t: string): Lang {
-  if (/[\u0980-\u09FF]/.test(t)) return "bn";
-  if (
-    /\b(kemon|ki|ache|dam|koto|kaj|jogajog|banate|chai|lagbe|hobe|bolen|janen|apni|tumi|valo|dhonnobad|assalamu)\b/i.test(
-      t,
-    )
-  )
-    return "banglish";
-  return "en";
-}
-
-const projectList = profileData.projects
-  .slice(0, 6)
-  .map((p) => `- [${p.title}](/projects/${p.id}) — ${p.category}`)
-  .join("\n");
-
-function localAnswer(raw: string): { text: string; actions?: boolean } {
-  const t = raw.toLowerCase();
-  const lang = detectLang(raw);
-  const has = (...words: string[]) => words.some((w) => t.includes(w));
-
-  // Specific project by name
-  const proj = profileData.projects.find(
-    (p) =>
-      t.includes(p.title.toLowerCase()) ||
-      t.includes(p.id.replace(/-/g, " ")) ||
-      t.includes(p.id),
-  );
-  if (proj) {
-    const live = proj.demoUrl ? `\n\n[Live site](${proj.demoUrl})` : "";
-    const code = proj.githubUrl ? ` · [GitHub](${proj.githubUrl})` : "";
-    return {
-      text: `**${proj.title}** — ${proj.category}\n\n${proj.fullDescription}\n\nBuilt with ${proj.techStack.join(", ")}.\n\n[View project page](/projects/${proj.id})${live}${code}`,
-    };
-  }
-
-  if (has("price", "pricing", "cost", "charge", "rate", "budget", "dam", "koto", "দাম", "খরচ", "কত")) {
-    const body =
-      lang === "bn"
-        ? "প্যাকেজ সাধারণত এমন:\n\n- **ল্যান্ডিং পেজ / ছোট ওয়েবসাইট** — $80 থেকে\n- **বিজনেস ওয়েবসাইট** — $150 থেকে\n- **ওয়েব অ্যাপ (অ্যাকাউন্ট, ড্যাশবোর্ডসহ)** — $250 থেকে\n- **বাগ ফিক্স** — $30 থেকে\n\nসঠিক দাম কাজের উপর নির্ভর করে। প্রজেক্টের কথা বললে Aiman নিজে সঠিক quote দেবে।"
-        : lang === "banglish"
-          ? "Package gulo emon:\n\n- **Landing page / choto website** — $80 theke\n- **Business website** — $150 theke\n- **Web app (account, dashboard soho)** — $250 theke\n- **Bug fix** — $30 theke\n\nExact dam kajer upor depend kore. Project niye bolle Aiman nije sothik quote dibe."
-          : "Typical starting packages:\n\n- **Landing page / small website** — from $80\n- **Business website** — from $150\n- **Web app (accounts, dashboard, database)** — from $250\n- **Bug fixes** — from $30\n\nThe exact price depends on the scope. Tell Aiman about your project and he will quote honestly before any work starts.";
-    return { text: body, actions: true };
-  }
-
-  if (has("service", "offer", "build", "website ban", "banate", "সার্ভিস", "বানাতে", "কি কি কাজ")) {
-    return {
-      text:
-        (lang === "en"
-          ? "Aiman offers five services:\n\n1. [Websites](/services#websites)\n2. [Web apps / Development](/services#development)\n3. [E-commerce](/services#ecommerce)\n4. [UI/UX & redesign](/services#ui-ux)\n5. [Care & support](/services#care)\n\nEach service page shows related live work, so you can see exactly what you would get."
-          : lang === "bn"
-            ? "Aiman পাঁচটা সার্ভিস দেয়:\n\n1. [Websites](/services#websites)\n2. [Web apps / Development](/services#development)\n3. [E-commerce](/services#ecommerce)\n4. [UI/UX & redesign](/services#ui-ux)\n5. [Care & support](/services#care)\n\nপ্রতিটা সার্ভিস পেজে লাইভ কাজের উদাহরণ আছে।"
-            : "Aiman 5 ta service dey:\n\n1. [Websites](/services#websites)\n2. [Web apps / Development](/services#development)\n3. [E-commerce](/services#ecommerce)\n4. [UI/UX & redesign](/services#ui-ux)\n5. [Care & support](/services#care)\n\nProtita service page e live kajer example ache."),
-    };
-  }
-
-  if (has("project", "work", "portfolio", "প্রজেক্ট", "কাজ", "kaj")) {
-    return {
-      text:
-        (lang === "bn"
-          ? `Aiman-এর ${profileData.projects.length}টা লাইভ প্রজেক্ট আছে। সেরা কয়েকটা:\n\n${projectList}\n\n[সব প্রজেক্ট দেখুন](/projects)`
-          : lang === "banglish"
-            ? `Aiman er ${profileData.projects.length}ta live project ache. Valo koyekta:\n\n${projectList}\n\n[Shob project dekhun](/projects)`
-            : `Aiman has ${profileData.projects.length} live projects. Highlights:\n\n${projectList}\n\n[See all work](/projects)`),
-    };
-  }
-
-  if (has("experience", "intern", "navy", "growthly", "avihire", "background", "অভিজ্ঞতা", "ইন্টার্ন")) {
-    return {
-      text:
-        lang === "bn"
-          ? "Aiman Growthly IT-তে পেইড ওয়েব ডেভেলপার ইন্টার্নশিপ করেছে (Aug 2025 – Jan 2026), জার্মান-ভিত্তিক টিমের সাথে। সেখানে ৪ জনের টিমে [AviHire](/projects/avihire) বানিয়েছে — তার অংশ ছিল job board আর employer dashboard। এর আগে সে বাংলাদেশ নৌবাহিনীতে ছিল (Dec 2021 – Apr 2024)।"
-          : "Aiman completed a paid web developer internship at Growthly IT (Aug 2025 – Jan 2026) with a German-based team. There he worked in a 4-person team on [AviHire](/projects/avihire) — his part was the job board and the employer dashboard. Before that, he served in the Bangladesh Navy (Dec 2021 – Apr 2024).",
-    };
-  }
-
-  if (has("stack", "tech", "skill", "react", "next", "typescript", "স্কিল")) {
-    return {
-      text: `Aiman's main stack:\n\n- **Frontend:** ${profileData.skills.frontend.join(", ")}\n- **Backend:** ${profileData.skills.backend.join(", ")}\n- **Database:** ${profileData.skills.database.join(", ")}\n- **Tools:** ${profileData.skills.tools.join(", ")}`,
-    };
-  }
-
-  if (has("hire", "contact", "email", "whatsapp", "phone", "যোগাযোগ", "jogajog", "available", "availability", "remote", "job")) {
-    return {
-      text:
-        lang === "bn"
-          ? `Aiman এখন remote কাজের জন্য available — ফ্রিল্যান্স প্রজেক্ট আর junior role দুটোই। Chattogram, Bangladesh থেকে worldwide কাজ করে।\n\nসবচেয়ে দ্রুত উত্তর পাবেন WhatsApp বা email-এ:`
-          : lang === "banglish"
-            ? "Aiman ekhon remote kajer jonno available — freelance project ar junior role dutai. Chattogram theke worldwide kaj kore.\n\nShobcheye fast reply paben WhatsApp ba email e:"
-            : "Aiman is available now for remote work — freelance projects and junior roles. He is based in Chattogram, Bangladesh and works worldwide.\n\nFastest way to reach him:",
-      actions: true,
-    };
-  }
-
-  if (has("hello", "hi", "hey", "assalamu", "হাই", "হ্যালো", "kemon")) {
-    return {
-      text:
-        lang === "bn"
-          ? "ওয়ালাইকুম আসসালাম! আমি Aiman-এর AI assistant। তার প্রজেক্ট, সার্ভিস, দাম বা অভিজ্ঞতা নিয়ে যেকোনো প্রশ্ন করুন।"
-          : lang === "banglish"
-            ? "Walaikum assalam! Ami Aiman er AI assistant. Tar project, service, dam ba experience niye jekono proshno korun."
-            : "Hi there! I'm Aiman's AI assistant. Ask me about his projects, services, pricing or experience.",
-    };
-  }
-
-  if (has("who", "about", "aimam", "aimam", "aiman", "কে", "সম্পর্কে")) {
-    return {
-      text: `${profileData.personal.bio}\n\n[More about Aiman](/about)`,
-    };
-  }
-
-  return {
-    text:
-      lang === "bn"
-        ? "ভালো প্রশ্ন! এটা নিয়ে Aiman নিজে সবচেয়ে ভালো বলতে পারবে। আপনি চাইলে তার [প্রজেক্ট](/projects), [সার্ভিস ও দাম](/services) বা [অভিজ্ঞতা](/about) নিয়ে জিজ্ঞেস করতে পারেন — অথবা সরাসরি যোগাযোগ করুন:"
-        : lang === "banglish"
-          ? "Valo proshno! Eta niye Aiman nije shobcheye valo bolte parbe. Apni chaile tar [project](/projects), [service o dam](/services) ba [experience](/about) niye jiggesh korte paren — othoba direct jogajog korun:"
-          : "Good question — Aiman himself can answer that best. You can ask me about his [projects](/projects), [services & pricing](/services) or [experience](/about), or reach him directly:",
-    actions: true,
-  };
-}
-
 const chips = [
   { label: "Projects", q: "Show me Aiman's projects" },
   { label: "Services & pricing", q: "What services and pricing do you offer?" },
@@ -210,12 +86,10 @@ export default function Chatbot() {
       setBusy(true);
       setMessages((prev) => [...prev, { role: "user", text, time: now() }]);
 
-      // Try the API route first (short timeout); local knowledge is the
-      // always-available fallback so the chat never dead-ends.
       let answered = false;
       try {
         const ctrl = new AbortController();
-        const timer = window.setTimeout(() => ctrl.abort(), 7000);
+        const timer = window.setTimeout(() => ctrl.abort(), 20000);
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -234,11 +108,13 @@ export default function Chatbot() {
           }
         }
       } catch {
-        /* fall through to local */
+        /* unavailable note below */
       }
       if (!answered) {
-        const local = localAnswer(text);
-        window.setTimeout(() => typeOut(local.text, local.actions), 650);
+        window.setTimeout(
+          () => typeOut("Chat is unavailable right now. Please reach Aiman directly:", true),
+          650,
+        );
       }
     },
     [busy, messages, typeOut],
