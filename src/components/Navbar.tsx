@@ -259,10 +259,7 @@ export default function Navbar() {
                               }`}
                             />
                           ))}
-                          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/70 to-transparent px-4 pt-10 pb-3 text-white">
-                            <span className="mono-label">
-                              {String(activeService + 1).padStart(2, "0")} / 05
-                            </span>
+                          <div className="absolute inset-x-0 bottom-0 flex items-center justify-end bg-gradient-to-t from-ink/70 to-transparent px-4 pt-10 pb-3 text-white">
                             <span className="text-sm font-bold tracking-tight">
                               {services[activeService].title}
                             </span>
