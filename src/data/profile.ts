@@ -117,7 +117,7 @@ export const profileData = {
       shortDescription: "A browser tool for cleaning up audio recordings.",
       fullDescription: "Fourier cleans up voice recordings in the browser, reducing background noise so speech is easier to hear.",
       techStack: ["React", "TypeScript", "Web Audio API"],
-      image: "/projects/fourier.jpg",
+      image: "/projects/fourier.webp",
       demoUrl: "https://fourier-1.vercel.app/",
       githubUrl: "",
       featured: false
@@ -141,7 +141,7 @@ export const profileData = {
       shortDescription: "A dark, minimal website for a fashion and lifestyle brand.",
       fullDescription: "A brand website with a dark color scheme, large imagery and simple page layouts.",
       techStack: ["React", "TypeScript", "Tailwind CSS"],
-      image: "/projects/l-or-sombre.jpg",
+      image: "/projects/l-or-sombre.webp",
       demoUrl: "https://l-or-sombre.vercel.app",
       githubUrl: "https://github.com/Aiman03-del/L-OR-SOMBRE",
       featured: false
@@ -149,11 +149,11 @@ export const profileData = {
     {
       id: "healers",
       title: "Healers",
-      category: "Healthcare website",
-      shortDescription: "A healthcare website with service listings and an appointment flow.",
-      fullDescription: "A healthcare site with pages for services, doctor information and booking an appointment.",
+      category: "Music streaming app",
+      shortDescription: "A music streaming app with playlists, trending tracks and search.",
+      fullDescription: "Healers is a music streaming app with trending playlists, new releases, song and artist search, and a dark player-style interface.",
       techStack: ["React", "TypeScript", "Tailwind CSS"],
-      image: "/projects/healers.jpg",
+      image: "/projects/healers.webp",
       demoUrl: "https://healers1.netlify.app",
       githubUrl: "https://github.com/Aiman03-del/Healers",
       featured: false
@@ -165,7 +165,7 @@ export const profileData = {
       shortDescription: "A landing page for a coffee brand.",
       fullDescription: "A coffee brand landing page with a dark theme, product showcase and menu sections.",
       techStack: ["React", "TypeScript", "Tailwind CSS"],
-      image: "/projects/noir-expresso.jpg",
+      image: "/projects/noir-expresso.webp",
       demoUrl: "https://noir-expresso.vercel.app",
       githubUrl: "https://github.com/Aiman03-del/Noir-Expresso",
       featured: false

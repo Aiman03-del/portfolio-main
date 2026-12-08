@@ -9,7 +9,7 @@ const SERVICES = [
     id: "websites",
     number: "01",
     title: "Websites",
-    image: "/photos/services-1.jpg",
+    image: "/photos/services-1.webp",
     description:
       "A clean, fast website for your business or brand — the kind of site a visitor understands in a few seconds and can act on without hunting for a phone number or a booking button. I build with React and Tailwind CSS, so pages load quickly and look right on phones, tablets and desktops.",
     deliverables: [
@@ -25,7 +25,7 @@ const SERVICES = [
     id: "development",
     number: "02",
     title: "Web apps / Development",
-    image: "/photos/services-2.jpg",
+    image: "/photos/services-2.webp",
     description:
       "When a plain website is not enough — dashboards, job boards, booking flows, user accounts. I build web apps with Next.js, React and TypeScript, with Supabase or PostgreSQL behind them. During my internship at Growthly IT I worked on AviHire, a recruitment platform built by a team of 4, and since then I have shipped my own live products like FreshHire and CineOrbit.",
     deliverables: [
@@ -41,7 +41,7 @@ const SERVICES = [
     id: "ecommerce",
     number: "03",
     title: "E-commerce",
-    image: "/photos/services-3.jpg",
+    image: "/photos/services-3.webp",
     description:
       "A storefront that makes your products easy to browse and easy to buy. I build product listings, category pages and product detail pages with clear pricing and a simple path to checkout. Glowify, a skincare storefront front end, is an example of the layout and browsing experience I can build for a shop.",
     deliverables: [
@@ -57,7 +57,7 @@ const SERVICES = [
     id: "ui-ux",
     number: "04",
     title: "UI/UX & redesign",
-    image: "/photos/services-4.jpg",
+    image: "/photos/services-4.webp",
     description:
       "If your current site looks dated or visitors leave without contacting you, I can redesign it — cleaner layout, clearer hierarchy, and pages that guide people to the next step. I work in Figma first so you can see the new look before anything is built, then rebuild it in React or Next.js.",
     deliverables: [
@@ -73,7 +73,7 @@ const SERVICES = [
     id: "care",
     number: "05",
     title: "Care & support",
-    image: "/photos/services-5.jpg",
+    image: "/photos/services-5.webp",
     description:
       "A website is not finished on launch day. I can look after yours — fixing bugs, updating content, adding small features and keeping an eye on performance. My own live sites, FreshHire and CineOrbit, are updated and maintained by me, so I know what ongoing care actually involves.",
     deliverables: [

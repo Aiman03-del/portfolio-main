@@ -154,27 +154,27 @@ const work: Work[] = [
 const services = [
   {
     title: "Websites",
-    image: "/photos/services-1.jpg",
+    image: "/photos/services-1.webp",
     text: "Business and portfolio websites built with React and Next.js — clear pages that load fast and read well on every screen.",
   },
   {
     title: "Web apps",
-    image: "/photos/services-2.jpg",
+    image: "/photos/services-2.webp",
     text: "Dashboards, job boards and tools with accounts, databases and forms, using Supabase and TypeScript.",
   },
   {
     title: "Landing pages",
-    image: "/photos/services-3.jpg",
+    image: "/photos/services-3.webp",
     text: "One focused page for a product or campaign, with a clear message and a contact or signup form that works.",
   },
   {
     title: "Bug fixing",
-    image: "/photos/services-4.jpg",
+    image: "/photos/services-4.webp",
     text: "Layout breaks, broken forms, slow pages and small feature changes on an existing React or Next.js site.",
   },
   {
     title: "Care & support",
-    image: "/photos/services-5.jpg",
+    image: "/photos/services-5.webp",
     text: "Updates, small changes and technical help after launch, so the site keeps working as you grow.",
   },
 ];
