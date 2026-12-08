@@ -9,26 +9,31 @@ export const services = [
     id: "websites",
     title: "Websites",
     desc: "Custom websites built from a blank page — clear, fast and easy to update.",
+    image: "/photos/services-1.webp",
   },
   {
     id: "development",
     title: "Web apps / Development",
     desc: "React and Next.js apps with accounts, dashboards and databases.",
+    image: "/photos/services-2.webp",
   },
   {
     id: "ecommerce",
     title: "E-commerce",
     desc: "Storefronts that show products properly, from listing to checkout.",
+    image: "/photos/services-3.webp",
   },
   {
     id: "ui-ux",
     title: "UI/UX & redesign",
     desc: "Cleaner structure and screens, grounded in how visitors actually behave.",
+    image: "/photos/services-4.webp",
   },
   {
     id: "care",
     title: "Care & support",
     desc: "Updates, speed fixes and technical support after launch.",
+    image: "/photos/services-5.webp",
   },
 ];
 
@@ -40,11 +45,16 @@ export default function Navbar() {
   const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [activeService, setActiveService] = useState(0);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const thresholdRef = useRef(640);
   const closeTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("debug") === "services-dropdown") {
+      setPastHero(true);
+      return;
+    }
     setMenuOpen(false);
     setServicesOpen(false);
     if (!isHome) {
@@ -79,6 +89,19 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  // Preload dropdown preview mockups so hover swaps never flash
+  useEffect(() => {
+    services.forEach((s) => {
+      const img = new Image();
+      img.src = s.image;
+    });
+    // ?debug=services-dropdown forces the dropdown open (screenshot checks)
+    if (new URLSearchParams(window.location.search).get("debug") === "services-dropdown") {
+      setServicesOpen(true);
+      setPastHero(true);
+    }
+  }, []);
+
   const visible = !isHome || pastHero || menuOpen;
   const workActive = pathname.startsWith("/projects");
   const servicesActive = pathname.startsWith("/services");
@@ -87,6 +110,7 @@ export default function Navbar() {
 
   const openServices = () => {
     window.clearTimeout(closeTimer.current);
+    if (!servicesOpen) setActiveService(0);
     setServicesOpen(true);
   };
   const scheduleClose = () => {
@@ -167,24 +191,33 @@ export default function Navbar() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.99 }}
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute top-full left-1/2 w-[420px] -translate-x-1/2 pt-4"
+                      className="absolute top-full left-1/2 w-[420px] -translate-x-1/2 pt-4 lg:w-[720px]"
                       role="menu"
                       aria-label="Services"
                     >
-                      <div className="overflow-hidden rounded-[1.5rem] border border-line/70 bg-white p-2 shadow-[0_24px_60px_rgba(17,17,16,0.16)]">
+                      <div className="flex overflow-hidden rounded-[1.5rem] border border-line/70 bg-white p-2 shadow-[0_24px_60px_rgba(17,17,16,0.16)]">
+                        <div className="min-w-0 flex-1">
                         {services.map((s, i) => (
                           <Link
                             key={s.id}
                             to={`/services#${s.id}`}
                             role="menuitem"
                             onClick={() => setServicesOpen(false)}
-                            className="group flex items-start gap-4 rounded-2xl px-4 py-3 transition-colors hover:bg-beige/70"
+                            onMouseEnter={() => setActiveService(i)}
+                            onFocus={() => setActiveService(i)}
+                            className={`group flex items-start gap-4 rounded-2xl px-4 py-3 transition-colors ${
+                              activeService === i ? "bg-beige/70" : ""
+                            }`}
                           >
                             <span className="mono-label pt-1 text-grey">
                               {String(i + 1).padStart(2, "0")}
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="block font-bold tracking-tight group-hover:text-orange">
+                              <span
+                                className={`block font-bold tracking-tight ${
+                                  activeService === i ? "text-orange" : ""
+                                }`}
+                              >
                                 {s.title}
                               </span>
                               <span className="mt-0.5 block text-[13px] leading-snug text-grey">
@@ -205,6 +238,37 @@ export default function Navbar() {
                           All services
                           <ArrowUpRight className="h-4 w-4" />
                         </Link>
+                        </div>
+
+                        {/* Hover preview — mockup of the highlighted service */}
+                        <div
+                          className="ml-2 hidden w-[320px] shrink-0 items-center lg:flex"
+                          aria-hidden="true"
+                        >
+                          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-beige">
+                          {services.map((s, i) => (
+                            <img
+                              key={s.id}
+                              src={s.image}
+                              alt=""
+                              loading="eager"
+                              className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out ${
+                                activeService === i
+                                  ? "scale-100 opacity-100"
+                                  : "scale-[1.06] opacity-0"
+                              }`}
+                            />
+                          ))}
+                          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/70 to-transparent px-4 pt-10 pb-3 text-white">
+                            <span className="mono-label">
+                              {String(activeService + 1).padStart(2, "0")} / 05
+                            </span>
+                            <span className="text-sm font-bold tracking-tight">
+                              {services[activeService].title}
+                            </span>
+                          </div>
+                          </div>
+                        </div>
                       </div>
                     </motion.div>
                   )}
