@@ -341,7 +341,10 @@ export default function Home() {
     };
   }, []);
 
-  // Head-turn frame sequence scrubbed by cursor X (reference-style canvas).
+  // Head-turn frame sequence (reference-style canvas).
+  // Desktop/laptop (fine pointer): scrubbed by cursor X.
+  // Mobile/tablet (coarse pointer): scrubbed by SCROLL through the hero
+  // (user request 2026-12-09) — no auto-sweep.
   // User's own 61-frame subtle head-turn sequence, deduped to 26 unique
   // frames. Fast dt-corrected follow (~0.14/frame at 60fps, user asked
   // faster+smoother 2026-12-08), fractional crossfade drawn every rAF,
@@ -451,16 +454,29 @@ export default function Home() {
           : REST + (u - 0.5) * 2 * (MAX_POS - REST);
     };
 
+    // Mobile/tablet: scroll progress through the hero drives the turn.
+    // Hero top at viewport top = head left (u 0); scrolled ~85% of the
+    // orange panel height = head right (u 1). Scrolling back up reverses
+    // it. Denominator uses the orange panel (not the whole section, which
+    // includes the cream panel below on mobile) so the full turn plays
+    // while the cartoon is still on screen.
+    const panel = root.querySelector<HTMLElement>(".hero-orange");
+    const scrollU = () => {
+      const rect = (panel ?? root).getBoundingClientRect();
+      if (!rect.height) return 0;
+      return Math.max(0, Math.min(1, -rect.top / (rect.height * 0.85)));
+    };
+    const onScroll = () => {
+      if (!ready) return;
+      applyU(scrollU());
+      kick();
+    };
+
     const tick = (now: number) => {
       raf = 0;
       if (disposed) return;
       const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
       lastT = now;
-      if (!fine && !reduced && ready && visible) {
-        // Touch: subtle auto-sweep around the rest frame (sine easing,
-        // ~15s period so it reads as alive, not drifting)
-        target = REST + Math.sin(now / 2400) * (MAX_POS - MIN_POS) * 0.15;
-      }
       // Fast, smooth follow: rate 9/s = ~0.14 per frame at 60fps
       // (was 3.4/s ≈ 0.055 — felt slow/laggy), dt-corrected so 120Hz
       // displays ease at the same rate instead of twice as fast.
@@ -470,7 +486,7 @@ export default function Home() {
       cur += (target - cur) * k;
       if (Math.abs(target - cur) < 0.0005) cur = target;
       draw(cur);
-      if (visible && ready && (cur !== target || (!fine && !reduced))) {
+      if (visible && ready && cur !== target) {
         raf = requestAnimationFrame(tick);
       } else {
         lastT = 0;
@@ -507,6 +523,14 @@ export default function Home() {
       if (disposed) return;
       ready = true;
       if (fine && lastU !== null) applyU(lastU);
+      if (!fine) {
+        // Start exactly at the current scroll position (no sweep-in from
+        // rest on load / scroll restoration), then follow scrolling.
+        applyU(scrollU());
+        cur = target;
+        lastDrawn = Number.NaN;
+        draw(cur);
+      }
       kick();
     });
 
@@ -528,6 +552,12 @@ export default function Home() {
       window.addEventListener("pointermove", onPointer, { passive: true });
       document.documentElement.addEventListener("pointerleave", onLeave);
     }
+    if (!fine && !reduced) {
+      // Coarse pointer (mobile/tablet): scroll drives the head-turn.
+      // Lenis uses native scrolling, so window scroll events still fire.
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+    }
 
     return () => {
       disposed = true;
@@ -536,6 +566,8 @@ export default function Home() {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onPointer);
       document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
@@ -746,7 +778,7 @@ export default function Home() {
                 width={535}
                 height={480}
                 role="img"
-                aria-label="Cartoon portrait of Aiman Uddin Siam, turning his head to follow the cursor"
+                aria-label="Cartoon portrait of Aiman Uddin Siam, turning his head as you move the cursor or scroll"
                 className="hero-cartoon hero-turn aspect-[535/480] h-full [mask-image:linear-gradient(to_bottom,black_92%,transparent_100%)]"
               />
             </div>
