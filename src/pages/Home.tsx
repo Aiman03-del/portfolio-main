@@ -313,19 +313,26 @@ export default function Home() {
     let raf = 0;
     let targetX = 0;
     let currentX = 0;
+    let lastT = 0;
     const wrap = root.querySelector<HTMLElement>(".hero-cartoon-wrap");
     const fine = window.matchMedia("(pointer: fine)").matches;
+    const loop = (now: number) => {
+      raf = 0;
+      const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
+      lastT = now;
+      // ~0.12/frame at 60fps, dt-corrected — tracks the head-turn follow
+      currentX += (targetX - currentX) * (1 - Math.exp(-dt * 7.7));
+      if (Math.abs(targetX - currentX) < 0.01) currentX = targetX;
+      if (wrap) wrap.style.transform = `translateX(${currentX.toFixed(2)}px)`;
+      if (currentX !== targetX) raf = requestAnimationFrame(loop);
+      else lastT = 0;
+    };
     const onMove = (e: MouseEvent) => {
       targetX = ((e.clientX / window.innerWidth) - 0.5) * 10; // ±5px
-    };
-    const loop = () => {
-      currentX += (targetX - currentX) * 0.06;
-      if (wrap) wrap.style.transform = `translateX(${currentX.toFixed(2)}px)`;
-      raf = requestAnimationFrame(loop);
+      if (!raf) raf = requestAnimationFrame(loop);
     };
     if (fine && wrap) {
-      window.addEventListener("mousemove", onMove);
-      raf = requestAnimationFrame(loop);
+      window.addEventListener("mousemove", onMove, { passive: true });
     }
     return () => {
       ctx.revert();
@@ -336,9 +343,11 @@ export default function Home() {
 
   // Head-turn frame sequence scrubbed by cursor X (reference-style canvas).
   // User's own 61-frame subtle head-turn sequence, deduped to 26 unique
-  // frames. Dt-corrected gentle
-  // lerp, fractional crossfade drawn every rAF, DPR-aware canvas, scrub
-  // enabled only after every frame has loaded (rest frame draws immediately).
+  // frames. Fast dt-corrected follow (~0.14/frame at 60fps, user asked
+  // faster+smoother 2026-12-08), fractional crossfade drawn every rAF,
+  // frames pre-decoded so scrubbing never stalls on WebP decode,
+  // DPR-aware canvas, scrub enabled only after every frame has loaded
+  // (rest frame draws immediately).
   useEffect(() => {
     const root = heroRef.current;
     const canvas = root?.querySelector<HTMLCanvasElement>(".hero-turn");
@@ -365,6 +374,7 @@ export default function Home() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+    let lastDrawn = Number.NaN;
     // Canvas backing store follows layout size x devicePixelRatio (cap 2)
     const fit = () => {
       const w = canvas.clientWidth;
@@ -377,10 +387,15 @@ export default function Home() {
         canvas.width = W;
         canvas.height = H;
       }
+      // Resizing resets context state — set smoothing once here, not per draw
+      ctx2d.imageSmoothingEnabled = true;
+      ctx2d.imageSmoothingQuality = "high";
+      lastDrawn = Number.NaN;
       draw(cur);
     };
 
     const draw = (pos: number) => {
+      if (Math.abs(pos - lastDrawn) < 0.0001) return;
       const s = Math.max(
         0,
         Math.min(COUNT - 1, (pos - MIN_POS) / STEP),
@@ -391,9 +406,8 @@ export default function Home() {
       while (b < COUNT - 1 && !frames[b]?.complete) b++;
       const imgA = frames[a];
       if (!imgA?.complete || !imgA.naturalWidth) return;
+      lastDrawn = pos;
       const frac = b > a ? Math.min(1, Math.max(0, (s - a) / (b - a))) : 0;
-      ctx2d.imageSmoothingEnabled = true;
-      ctx2d.imageSmoothingQuality = "high";
       ctx2d.clearRect(0, 0, canvas.width, canvas.height);
       ctx2d.globalAlpha = 1;
       ctx2d.drawImage(imgA, 0, 0, canvas.width, canvas.height);
@@ -410,10 +424,22 @@ export default function Home() {
         if (frames[i]) return resolve();
         const img = new Image();
         img.decoding = "async";
-        img.onload = img.onerror = () => {
-          if (!disposed) draw(cur);
-          resolve();
+        img.fetchPriority = i === REST_IDX ? "high" : "low";
+        img.onload = () => {
+          // Pre-decode off the animation path: first draw of each frame
+          // then never stalls a rAF tick on WebP decoding.
+          img
+            .decode()
+            .catch(() => {})
+            .then(() => {
+              if (!disposed) {
+                lastDrawn = Number.NaN;
+                draw(cur);
+              }
+              resolve();
+            });
         };
+        img.onerror = () => resolve();
         img.src = `/photos/turn/${String(i).padStart(2, "0")}.webp`;
         frames[i] = img;
       });
@@ -431,12 +457,16 @@ export default function Home() {
       const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 1 / 60;
       lastT = now;
       if (!fine && !reduced && ready && visible) {
-        // Touch: slow subtle auto-sweep around the rest frame (sine easing)
-        target = REST + Math.sin(now / 3600) * (MAX_POS - MIN_POS) * 0.15;
+        // Touch: subtle auto-sweep around the rest frame (sine easing,
+        // ~15s period so it reads as alive, not drifting)
+        target = REST + Math.sin(now / 2400) * (MAX_POS - MIN_POS) * 0.15;
       }
-      // Silky follow: ~0.055 per frame at 60fps, dt-corrected so 120Hz
+      // Fast, smooth follow: rate 9/s = ~0.14 per frame at 60fps
+      // (was 3.4/s ≈ 0.055 — felt slow/laggy), dt-corrected so 120Hz
       // displays ease at the same rate instead of twice as fast.
-      const k = 1 - Math.exp(-dt * 3.4);
+      // Fractional position crossfades adjacent frames in draw(), so
+      // the quicker follow still has no visible frame steps.
+      const k = 1 - Math.exp(-dt * 9);
       cur += (target - cur) * k;
       if (Math.abs(target - cur) < 0.0005) cur = target;
       draw(cur);
