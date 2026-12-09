@@ -75,6 +75,18 @@ export const profileData = {
       featured: true
     },
     {
+      id: "wavvy",
+      title: "Wavvy",
+      category: "Music streaming app",
+      shortDescription: "A music streaming app with trending tracks, artist pages, playlists, synced lyrics and an AI song finder.",
+      fullDescription: "Wavvy is a music streaming app with a custom backend and admin panel. Users can search songs by name and artist with the Ask Wavvy AI finder, build playlists, follow artists, read synced lyrics and resume playback where they left off. It installs as an app and keeps working on slow connections.",
+      techStack: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
+      image: "/projects/wavvy.jpg",
+      demoUrl: "https://wavvyapp.vercel.app/",
+      githubUrl: "https://github.com/Aiman03-del/wavvy",
+      featured: true
+    },
+    {
       id: "avihire",
       title: "AviHire",
       category: "Recruitment platform",

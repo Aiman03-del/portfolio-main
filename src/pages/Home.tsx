@@ -144,6 +144,20 @@ const work: Work[] = [
     theme: "beige",
   },
   {
+    slug: "wavvy",
+    title: "Wavvy",
+    category: "Music streaming app",
+    subtitle: "Trending tracks, playlists and synced lyrics",
+    description:
+      "A music streaming app with a custom backend and admin panel. Search songs by name and artist with the Ask Wavvy AI finder, build playlists, follow artists and resume playback where you left off.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
+    stat: "17+",
+    statCaption: "trending tracks, plus an AI song finder",
+    image: "/projects/wavvy.jpg",
+    demoUrl: "https://wavvyapp.vercel.app/",
+    theme: "white",
+  },
+  {
     slug: "avihire",
     title: "AviHire",
     category: "Recruitment platform",
@@ -155,7 +169,7 @@ const work: Work[] = [
     statCaption: "developers on the team at Growthly IT",
     image: "/projects/avihire.jpg",
     demoUrl: "https://avihire.co",
-    theme: "white",
+    theme: "black",
   },
   {
     slug: "brainiacs",
@@ -169,7 +183,7 @@ const work: Work[] = [
     statCaption: "in one place: boards, Kanban tasks, group chat",
     image: "/projects/brainiacs.jpg",
     demoUrl: "https://brainiacs-next.vercel.app",
-    theme: "black",
+    theme: "beige",
   },
   {
     slug: "resumly",
@@ -183,7 +197,7 @@ const work: Work[] = [
     statCaption: "click to recolour the whole resume",
     image: "/projects/resumly.jpg",
     demoUrl: "https://myresumly.vercel.app/",
-    theme: "beige",
+    theme: "white",
   },
 ];
 

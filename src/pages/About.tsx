@@ -328,7 +328,7 @@ export default function About() {
             <p className="font-mono text-[13px] leading-relaxed text-grey">
               Aiman Uddin Siam — Junior full-stack developer
               <br />
-              Working with clients worldwide · 11 projects in the portfolio
+              Working with clients worldwide · 12 projects in the portfolio
             </p>
           </div>
         </div>
@@ -358,7 +358,7 @@ export default function About() {
               from December 2021 to April 2024, then a paid internship at
               Growthly IT, where I built the job board and employer
               dashboard for AviHire as part of a team of 4. Since then I
-              have shipped 11 live projects of my own — FreshHire,
+              have shipped 12 live projects of my own — FreshHire,
               CineOrbit and Falcon Warriors among them.
             </p>
             <p className="rv">
@@ -384,7 +384,7 @@ export default function About() {
               ))}
             </div>
             <p className="rv mono-label mt-4 text-grey">
-              Projects in this portfolio using each tool — 11 live in total
+              Projects in this portfolio using each tool — 12 live in total
             </p>
           </div>
         </div>

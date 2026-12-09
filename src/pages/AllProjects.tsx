@@ -144,7 +144,7 @@ export default function AllProjects() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5">
-      <SEO title="Work" name="Aiman Uddin Siam" description="Selected work by Aiman Uddin Siam — 11 live projects including FreshHire, CineOrbit and Falcon Warriors, built with React, Next.js, TypeScript and Supabase." />
+      <SEO title="Work" name="Aiman Uddin Siam" description="Selected work by Aiman Uddin Siam — 12 live projects including FreshHire, CineOrbit and Falcon Warriors, built with React, Next.js, TypeScript and Supabase." />
       <section className="px-2 pt-28 pb-24 sm:px-4 sm:pt-36 sm:pb-32">
         {/* ---------- Header ---------- */}
         <motion.div {...rise(0)}>

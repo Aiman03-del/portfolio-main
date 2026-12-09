@@ -1,7 +1,10 @@
 {
-  "buildCommand": "vite build",
+  "buildCommand": "node scripts/generate-assets.mjs && vite build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
   ]
 }

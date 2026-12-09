@@ -2,7 +2,13 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 import Groq from "groq-sdk";
 import { profileData } from "../src/data/profile.js";
 
-const MODELS = ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"] as const;
+const MODELS = [
+  "openai/gpt-oss-20b",
+  "openai/gpt-oss-120b",
+  "qwen/qwen3-32b",
+  "moonshotai/kimi-k2-instruct-0905",
+  "llama-3.3-70b-versatile",
+] as const;
 
 let groq: Groq | null = null;
 try {
