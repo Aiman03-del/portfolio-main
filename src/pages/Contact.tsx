@@ -1,6 +1,19 @@
-import { useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Mail,
+  MapPin,
+} from "lucide-react";
 import { profileData } from "../data/profile";
 import SEO from "../components/SEO";
 
@@ -35,9 +48,182 @@ const BUDGETS = [
   "Not sure yet",
 ] as const;
 
+const BUDGET_HINTS: Record<string, string> = {
+  "Under $100": "Small fix or simple page",
+  "$100 – $300": "Landing page or small website",
+  "$300 – $500": "Business website",
+  "$500 – $1,000": "Larger website or web app",
+  "$1,000+": "Custom, bigger project",
+  "Not sure yet": "We can work it out together",
+};
+
 const inputClass =
   "w-full rounded-2xl border border-line bg-white px-5 py-3.5 text-sm text-ink transition-colors outline-none placeholder:text-grey focus:border-orange";
 const labelClass = "mono-label mb-2 block text-grey";
+
+function CustomSelect({
+  id,
+  value,
+  options,
+  hints,
+  onChange,
+}: {
+  id: string;
+  value: string;
+  options: readonly string[];
+  hints?: Record<string, string>;
+  onChange: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const selectedIndex = Math.max(0, options.indexOf(value));
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    optionRefs.current[selectedIndex]?.focus();
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open, selectedIndex]);
+
+  const choose = (option: string) => {
+    onChange(option);
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      setOpen(false);
+      triggerRef.current?.focus();
+      return;
+    }
+    if (!open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      setOpen(true);
+      return;
+    }
+    if (!open) return;
+    const current = optionRefs.current.findIndex(
+      (el) => el === document.activeElement,
+    );
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      const next =
+        (Math.max(current, 0) + step + options.length) % options.length;
+      optionRefs.current[next]?.focus();
+    }
+    if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      optionRefs.current[event.key === "Home" ? 0 : options.length - 1]?.focus();
+    }
+  };
+
+  return (
+    <div
+      ref={rootRef}
+      onKeyDown={onKeyDown}
+      className={`relative ${open ? "z-40" : "z-10"}`}
+    >
+      <button
+        ref={triggerRef}
+        id={id}
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`${id}-listbox`}
+        onClick={() => setOpen((v) => !v)}
+        className={`group flex min-h-[54px] w-full items-center gap-3 rounded-2xl border bg-white py-2 pr-2 pl-4 text-left shadow-[0_1px_0_rgba(17,17,16,0.04)] transition-all duration-200 outline-none hover:-translate-y-px hover:border-orange/70 hover:shadow-[0_10px_28px_rgba(17,17,16,0.08)] focus-visible:border-orange focus-visible:ring-4 focus-visible:ring-orange/15 ${
+          open
+            ? "border-orange ring-4 ring-orange/15"
+            : "border-line"
+        }`}
+      >
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-semibold text-ink">
+            {value}
+          </span>
+          {hints?.[value] && (
+            <span className="mt-0.5 block truncate text-xs text-grey">
+              {hints[value]}
+            </span>
+          )}
+        </span>
+        <span
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+            open
+              ? "rotate-180 bg-orange text-white"
+              : "bg-ink text-white group-hover:bg-orange"
+          }`}
+        >
+          <ChevronDown className="h-4 w-4" />
+        </span>
+      </button>
+
+      <div
+        id={`${id}-listbox`}
+        role="listbox"
+        aria-labelledby={id}
+        className={`absolute top-[calc(100%+10px)] right-0 left-0 origin-top rounded-[1.35rem] border border-line bg-[#fffdf8] p-1.5 shadow-[0_28px_70px_rgba(17,17,16,0.22)] transition-all duration-200 ${
+          open
+            ? "visible translate-y-0 scale-100 opacity-100"
+            : "invisible -translate-y-1.5 scale-[0.98] opacity-0"
+        }`}
+      >
+        {options.map((option, index) => {
+          const selected = option === value;
+          return (
+            <button
+              key={option}
+              ref={(el) => {
+                optionRefs.current[index] = el;
+              }}
+              type="button"
+              role="option"
+              aria-selected={selected}
+              tabIndex={open ? 0 : -1}
+              onClick={() => choose(option)}
+              className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-orange/50 ${
+                selected
+                  ? "bg-ink text-white"
+                  : "text-ink hover:bg-beige/70 focus:bg-beige/70"
+              }`}
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold">
+                  {option}
+                </span>
+                {hints?.[option] && (
+                  <span
+                    className={`mt-0.5 block truncate text-xs ${
+                      selected ? "text-white/65" : "text-grey"
+                    }`}
+                  >
+                    {hints[option]}
+                  </span>
+                )}
+              </span>
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-all ${
+                  selected
+                    ? "scale-100 bg-orange text-white opacity-100"
+                    : "scale-75 border border-line text-transparent opacity-60"
+                }`}
+              >
+                <Check className="h-3.5 w-3.5" strokeWidth={3} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default function Contact() {
   const reduce = useReducedMotion();
@@ -220,35 +406,24 @@ export default function Contact() {
                 <label htmlFor="contact-type" className={labelClass}>
                   Project type
                 </label>
-                <select
+                <CustomSelect
                   id="contact-type"
                   value={projectType}
-                  onChange={(e) => setProjectType(e.target.value)}
-                  className={inputClass}
-                >
-                  {PROJECT_TYPES.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
+                  options={PROJECT_TYPES}
+                  onChange={setProjectType}
+                />
               </div>
               <div>
                 <label htmlFor="contact-budget" className={labelClass}>
                   Budget
                 </label>
-                <select
+                <CustomSelect
                   id="contact-budget"
                   value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                  className={inputClass}
-                >
-                  {BUDGETS.map((b) => (
-                    <option key={b} value={b}>
-                      {b}
-                    </option>
-                  ))}
-                </select>
+                  options={BUDGETS}
+                  hints={BUDGET_HINTS}
+                  onChange={setBudget}
+                />
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="contact-message" className={labelClass}>
