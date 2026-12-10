@@ -7,7 +7,8 @@ export const profileData = {
     email: "ausiaam83@gmail.com",
     githubUrl: "https://github.com/Aiman03-del",
     linkedinUrl: "https://www.linkedin.com/in/aiman-uddin-721011204",
-    twitterUrl: "https://x.com/au_siaam"
+    twitterUrl: "https://x.com/au_siaam",
+    telegramUrl: "https://t.me/aimanwebdev"
   },
   experience: [
     {

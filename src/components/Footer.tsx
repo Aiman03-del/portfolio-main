@@ -24,6 +24,7 @@ const socials = [
   { label: "LinkedIn", href: personal.linkedinUrl },
   { label: "Fiverr", href: "https://www.fiverr.com/aimanuddin" },
   { label: "X (Twitter)", href: personal.twitterUrl },
+  { label: "Telegram", href: personal.telegramUrl },
 ];
 
 export default function Footer() {

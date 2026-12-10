@@ -13,6 +13,7 @@ const SOCIALS = [
   { label: "LinkedIn", href: profileData.personal.linkedinUrl },
   { label: "Fiverr", href: "https://www.fiverr.com/aimanuddin" },
   { label: "X", href: profileData.personal.twitterUrl },
+  { label: "Telegram", href: profileData.personal.telegramUrl },
 ] as const;
 
 const PROJECT_TYPES = [

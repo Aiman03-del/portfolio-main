@@ -1427,6 +1427,9 @@ export default function Home() {
             <a href="https://www.fiverr.com/aimanuddin" target="_blank" rel="noreferrer" className="hover:text-orange">
               Fiverr
             </a>
+            <a href="https://t.me/aimanwebdev" target="_blank" rel="noreferrer" className="hover:text-orange">
+              Telegram
+            </a>
           </div>
         </div>
       </section>
