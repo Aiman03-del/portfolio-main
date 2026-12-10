@@ -87,15 +87,15 @@ export const profileData = {
       featured: true
     },
     {
-      id: "aiman-3d-portfolio",
-      title: "Aiman 3D Portfolio",
-      category: "Interactive 3D portfolio",
-      shortDescription: "A scroll-driven 3D portfolio journey through a sakura garden, church and castle, with a cinema poster gallery.",
-      fullDescription: "An interactive 3D portfolio built with Three.js. Scrolling moves the camera along a stone road through a sakura garden, past a church toward a castle, with project posters on a cinema-style wall and gallery. It works on desktop and mobile.",
-      techStack: ["Three.js", "React", "TypeScript", "GSAP"],
-      image: "/projects/aiman-3d.jpg",
-      demoUrl: "https://aiman-3d-portfolio-live.vercel.app/",
-      githubUrl: "https://github.com/Aiman03-del/aiman-3d-portfolio",
+      id: "aimanos-pro",
+      title: "AimanOS Pro",
+      category: "Desktop-style portfolio",
+      shortDescription: "A macOS-style desktop portfolio in the browser, with draggable windows, a dock, Notes, Terminal, Safari and Chrome.",
+      fullDescription: "AimanOS Pro is a desktop operating system recreated in the browser. Everything opens inside it: draggable windows, a magnifying dock, Notes with my profile and work, a working Terminal, Safari and Chrome browsers, Mail, Launchpad and Spotlight. On mobile it turns landscape like a real desktop.",
+      techStack: ["JavaScript", "HTML", "CSS"],
+      image: "/projects/aimanos.jpg",
+      demoUrl: "https://aimanos-pro.vercel.app/",
+      githubUrl: "https://github.com/Aiman03-del/Siaam",
       featured: true
     },
     {
