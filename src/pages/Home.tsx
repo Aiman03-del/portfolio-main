@@ -158,6 +158,20 @@ const work: Work[] = [
     theme: "white",
   },
   {
+    slug: "aiman-3d-portfolio",
+    title: "Aiman 3D Portfolio",
+    category: "Interactive 3D portfolio",
+    subtitle: "Scroll through a 3D sakura garden to a castle",
+    description:
+      "A scroll-driven 3D portfolio built with Three.js. The camera travels a stone road past a church toward a castle, with project posters on a cinema-style wall and gallery.",
+    tags: ["Three.js", "React", "TypeScript", "GSAP"],
+    stat: "3D",
+    statCaption: "scroll-driven camera journey, desktop and mobile",
+    image: "/projects/aiman-3d.jpg",
+    demoUrl: "https://aiman-3d-portfolio-live.vercel.app/",
+    theme: "black",
+  },
+  {
     slug: "avihire",
     title: "AviHire",
     category: "Recruitment platform",
