@@ -619,6 +619,7 @@ export default function Home() {
       // Count-up orange stats, once
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
         const end = Number(el.dataset.count || 0);
+        if (!Number.isFinite(end)) return;
         const suffix = el.dataset.suffix || "";
         const obj = { v: 0 };
         gsap.to(obj, {
@@ -1016,8 +1017,9 @@ export default function Home() {
                   >
                     <div>
                       <p
-                        data-count={statNum}
-                        data-suffix={statSuffix}
+                        {...(Number.isFinite(statNum)
+                          ? { "data-count": statNum, "data-suffix": statSuffix }
+                          : {})}
                         className="text-5xl leading-none font-bold tracking-[-0.03em] text-orange"
                       >
                         {p.stat}
