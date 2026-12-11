@@ -102,6 +102,20 @@ type Work = {
 
 const work: Work[] = [
   {
+    slug: "jr-sportswear",
+    title: "JR Sportswear",
+    category: "E-commerce store",
+    subtitle: "A full jersey shop with cart, orders and an admin panel",
+    description:
+      "An online jersey store with club, national team and retro collections, a custom jersey builder, cart and wishlist, cash-on-delivery and bKash checkout, order tracking, and admin and staff panels for products, orders and customers.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    stat: "3",
+    statCaption: "roles in one store: admin, staff and customer accounts",
+    image: "/projects/jr-sportswear.jpg",
+    demoUrl: "https://jr-sportswear.vercel.app/",
+    theme: "black",
+  },
+  {
     slug: "freshhire",
     title: "FreshHire",
     category: "Job board",

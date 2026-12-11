@@ -40,6 +40,18 @@ export const profileData = {
   ],
   projects: [
     {
+      id: "jr-sportswear",
+      title: "JR Sportswear",
+      category: "E-commerce store",
+      shortDescription: "A full online jersey store with a custom jersey builder, cart, order tracking and admin and staff panels.",
+      fullDescription: "JR Sportswear is an e-commerce store for football jerseys — club, national team and retro collections with search, filters, sizes and player and fan versions. Customers get accounts, a cart and wishlist, cash-on-delivery and bKash checkout, coupons and order tracking. A custom jersey builder lets buyers upload their own design, and the admin and staff panels manage products, orders, customers, FAQs and store settings.",
+      techStack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+      image: "/projects/jr-sportswear.jpg",
+      demoUrl: "https://jr-sportswear.vercel.app/",
+      githubUrl: "https://github.com/Aiman03-del/JR-Sportswear",
+      featured: true
+    },
+    {
       id: "freshhire",
       title: "FreshHire",
       category: "Job board",
