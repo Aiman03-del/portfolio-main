@@ -13,6 +13,7 @@ type DetailProject = {
   longDescription: string;
   tags: string[];
   image?: string;
+  gallery?: { src: string; label: string }[];
   demoUrl?: string;
   githubUrl?: string;
   status?: string;
@@ -29,7 +30,8 @@ const ALL_PROJECTS: DetailProject[] = [
       description: c?.description ?? p.shortDescription,
       longDescription: c?.longDescription ?? p.fullDescription,
       tags: c?.tags ?? p.techStack,
-      image: c?.image || p.image,
+      image: p.image,
+      gallery: p.gallery,
       demoUrl: c?.demoUrl || p.demoUrl || undefined,
       githubUrl: c?.githubUrl || p.githubUrl || undefined,
       status: c?.status,
@@ -251,6 +253,37 @@ export default function ProjectDetails() {
             )}
           </motion.div>
         </div>
+
+        {/* ---------- Screens: more scenes from inside the project ---------- */}
+        {project.gallery && project.gallery.length > 0 && (
+          <div className="mt-20">
+            <motion.div {...rise(0)}>
+              <p className="mono-label text-orange-dark">— Screens</p>
+              <h2 className="mt-3 text-4xl font-bold tracking-[-0.035em] sm:text-5xl">
+                Inside {project.title}
+              </h2>
+            </motion.div>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {project.gallery.map((g, i) => (
+                <motion.figure
+                  key={g.src}
+                  {...rise(i)}
+                  className="overflow-hidden rounded-[2rem] bg-beige p-2.5"
+                >
+                  <img
+                    src={g.src}
+                    alt={`${project.title} — ${g.label}`}
+                    loading="lazy"
+                    className="aspect-[8/5] w-full rounded-3xl object-cover"
+                  />
+                  <figcaption className="mono-label px-3 pt-4 pb-2 text-grey">
+                    {String(i + 2).padStart(2, "0")} · {g.label}
+                  </figcaption>
+                </motion.figure>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ---------- Next project ---------- */}
         <motion.div {...rise(0)}>
