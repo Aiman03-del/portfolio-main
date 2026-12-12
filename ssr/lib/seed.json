@@ -4,12 +4,12 @@
   "title": "Visimet",
   "description": "Google Analytics dashboard \u2014 sign in with Gmail and see your own sites' traffic, top pages, sources and locations.",
   "demo_url": "https://visimet.pages.dev",
-  "image": "https://aiman-uddin.vercel.app/projects/gallery/visimet-1.jpg",
+  "image": "/projects/visimet-1.jpg",
   "gallery": [
-   "https://aiman-uddin.vercel.app/projects/gallery/visimet-1.jpg",
-   "https://aiman-uddin.vercel.app/projects/gallery/visimet-2.jpg",
-   "https://aiman-uddin.vercel.app/projects/gallery/visimet-3.jpg",
-   "https://aiman-uddin.vercel.app/projects/gallery/visimet-mobile.jpg"
+   "/projects/visimet-1.jpg",
+   "/projects/visimet-2.jpg",
+   "/projects/visimet-3.jpg",
+   "/projects/visimet-mobile.jpg"
   ],
   "featured": true,
   "sort_order": 0

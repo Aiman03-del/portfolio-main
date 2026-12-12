@@ -1,1 +1,1 @@
-{"framework":"nextjs","buildCommand":"next build","installCommand":"npm install"}
+{"framework":"nextjs","buildCommand":"node scripts/generate-assets.mjs && next build","installCommand":"npm install"}
