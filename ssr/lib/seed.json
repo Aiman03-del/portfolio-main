@@ -1,0 +1,227 @@
+[
+ {
+  "slug": "visimet",
+  "title": "Visimet",
+  "description": "Google Analytics dashboard \u2014 sign in with Gmail and see your own sites' traffic, top pages, sources and locations.",
+  "demo_url": "https://visimet.pages.dev",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/visimet-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/visimet-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/visimet-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/visimet-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/visimet-mobile.jpg"
+  ],
+  "featured": true,
+  "sort_order": 0
+ },
+ {
+  "slug": "jr-sportswear",
+  "title": "JR Sportswear",
+  "description": "E-commerce jersey store with AI chatbot, admin and staff panels, custom jersey builder and order tracking.",
+  "demo_url": "https://jr-sportswear.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/jr-sportswear-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/jr-sportswear-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/jr-sportswear-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/jr-sportswear-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/jr-sportswear-mobile.jpg"
+  ],
+  "featured": true,
+  "sort_order": 1
+ },
+ {
+  "slug": "freshhire",
+  "title": "FreshHire",
+  "description": "Job board listing only junior, intern and entry-level remote jobs, refreshed every five minutes.",
+  "demo_url": "https://freshhirehub.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/freshhire-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/freshhire-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/freshhire-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/freshhire-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/freshhire-mobile.jpg"
+  ],
+  "featured": true,
+  "sort_order": 2
+ },
+ {
+  "slug": "cineorbit",
+  "title": "CineOrbit",
+  "description": "Movies, anime and dramas with trailers and links to official streaming platforms.",
+  "demo_url": "https://cineorbit1.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/cineorbit-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/cineorbit-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/cineorbit-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/cineorbit-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/cineorbit-mobile.jpg"
+  ],
+  "featured": true,
+  "sort_order": 3
+ },
+ {
+  "slug": "falcon-warriors",
+  "title": "Falcon Warriors",
+  "description": "eFootball tournament platform with brackets, points tables and player profiles.",
+  "demo_url": "https://falcon-warriors.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/falcon-warriors-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/falcon-warriors-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/falcon-warriors-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/falcon-warriors-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/falcon-warriors-mobile.jpg"
+  ],
+  "featured": true,
+  "sort_order": 4
+ },
+ {
+  "slug": "wavvy",
+  "title": "Wavvy",
+  "description": "Music streaming site with search, playlists, lyrics and a persistent player.",
+  "demo_url": "https://wavvyplay.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/wavvy-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/wavvy-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/wavvy-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/wavvy-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/wavvy-mobile.jpg"
+  ],
+  "featured": true,
+  "sort_order": 5
+ },
+ {
+  "slug": "aimanos",
+  "title": "AimanOS Pro",
+  "description": "A macOS-style portfolio that runs entirely in the browser.",
+  "demo_url": "https://aimanos-pro.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/aimanos-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/aimanos-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/aimanos-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/aimanos-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/aimanos-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 6
+ },
+ {
+  "slug": "avihire",
+  "title": "AviHire",
+  "description": "Recruitment platform for aviation professionals \u2014 team project.",
+  "demo_url": "https://avihire.co",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/avihire-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/avihire-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/avihire-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/avihire-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/avihire-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 7
+ },
+ {
+  "slug": "brainiacs",
+  "title": "Brainiacs",
+  "description": "Team workspace with boards, Kanban tasks and group chat.",
+  "demo_url": "https://brainiacs-next.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/brainiacs-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/brainiacs-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/brainiacs-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/brainiacs-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/brainiacs-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 8
+ },
+ {
+  "slug": "resumly",
+  "title": "Resumly",
+  "description": "Resume builder with live preview and one-click template recoloring.",
+  "demo_url": "https://myresumly.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/resumly-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/resumly-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/resumly-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/resumly-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/resumly-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 9
+ },
+ {
+  "slug": "fourier",
+  "title": "Fourier",
+  "description": "Browser tool for cleaning up audio recordings.",
+  "demo_url": "https://fourier-1.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/fourier-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/fourier-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/fourier-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/fourier-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/fourier-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 10
+ },
+ {
+  "slug": "glowify",
+  "title": "Glowify",
+  "description": "Storefront front end for a skincare and beauty brand.",
+  "demo_url": "https://glowify.vercel.app",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/glowify-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/glowify-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/glowify-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/glowify-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/glowify-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 11
+ },
+ {
+  "slug": "l-or-sombre",
+  "title": "L'OR SOMBRE",
+  "description": "Luxury fragrance storefront experience.",
+  "demo_url": "",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/l-or-sombre-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/l-or-sombre-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/l-or-sombre-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/l-or-sombre-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/l-or-sombre-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 12
+ },
+ {
+  "slug": "healers",
+  "title": "Healers",
+  "description": "Healthcare platform front end.",
+  "demo_url": "",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/healers-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/healers-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/healers-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/healers-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/healers-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 13
+ },
+ {
+  "slug": "noir-expresso",
+  "title": "Noir Expresso",
+  "description": "Coffee brand storefront experience.",
+  "demo_url": "",
+  "image": "https://aiman-uddin.vercel.app/projects/gallery/noir-expresso-1.jpg",
+  "gallery": [
+   "https://aiman-uddin.vercel.app/projects/gallery/noir-expresso-1.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/noir-expresso-2.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/noir-expresso-3.jpg",
+   "https://aiman-uddin.vercel.app/projects/gallery/noir-expresso-mobile.jpg"
+  ],
+  "featured": false,
+  "sort_order": 14
+ }
+]
