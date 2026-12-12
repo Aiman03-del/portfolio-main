@@ -74,7 +74,7 @@ export default function ProjectDetails() {
   if (!project) {
     return (
       <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5">
-        <SEO title="Project not found" />
+        <SEO title="Project not found" name="Aiman Uddin Siam" noindex />
         <section className="px-2 pt-36 pb-32 sm:px-4">
           <p className="mono-label text-orange-dark">— 404</p>
           <h1 className="mt-4 text-6xl font-bold tracking-[-0.04em] sm:text-7xl">
@@ -123,7 +123,7 @@ export default function ProjectDetails() {
 
   return (
     <article className="mx-auto w-full max-w-[1440px] px-3 sm:px-5">
-      <SEO title={project.title} description={project.description} name="Aiman Uddin Siam" />
+      <SEO title={project.title} description={project.description} name="Aiman Uddin Siam" image={project.image} />
       <section className="px-2 pt-28 pb-24 sm:px-4 sm:pt-36 sm:pb-32">
         {/* ---------- Back + title ---------- */}
         <motion.div {...rise(0)}>
