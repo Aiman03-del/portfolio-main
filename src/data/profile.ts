@@ -40,6 +40,23 @@ export const profileData = {
   ],
   projects: [
     {
+      id: "visimet",
+      title: "Visimet",
+      category: "Analytics dashboard",
+      shortDescription: "A clean Google Analytics dashboard — sign in with Google and see visitors, top pages, sources and locations for all your sites in one place.",
+      fullDescription: "Visimet turns Google Analytics into a simple, readable dashboard. Users sign in with their Google account and only ever see their own data. It shows live visitors, total users and page views, top pages, traffic sources, visitor locations and devices, with dark mode, shareable snapshot links and automatic refresh.",
+      techStack: ["Next.js", "TypeScript", "Google Analytics API", "Cloudflare"],
+      image: "/projects/gallery/visimet-1.jpg",
+      gallery: [
+        { src: "/projects/gallery/visimet-2.jpg", label: "On tablet" },
+        { src: "/projects/gallery/visimet-3.jpg", label: "Privacy page" },
+        { src: "/projects/gallery/visimet-mobile.jpg", label: "On mobile" }
+      ],
+      demoUrl: "https://visimet.pages.dev/",
+      githubUrl: "",
+      featured: true
+    },
+    {
       id: "jr-sportswear",
       title: "JR Sportswear",
       category: "E-commerce store",
