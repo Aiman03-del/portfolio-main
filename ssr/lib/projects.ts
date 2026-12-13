@@ -4,9 +4,9 @@ export const dynamic="force-dynamic";
 // Server-only: projects come ONLY from the Neon database. No seed/demo fallback:
 // if the database is empty or unreachable the site shows no projects.
 export async function getProjects():Promise<Project[]>{
- try{await ensureTable();
-  const d=await sql("select * from portfolio_projects order by sort_order asc");
-  return d.map(fix);}catch{return [];}
+ try{await ensureTable();}catch(e){console.error("ensureTable",e);}
+ try{const d=await sql("select * from portfolio_projects order by sort_order asc");
+  return d.map(fix);}catch(e){console.error("getProjects",e);return [];}
 }
 const local=(u:string)=>u?.replace("https://aiman-uddin.vercel.app/projects/gallery/","/projects/")||"";
 const fix=(p:Project):Project=>({...p,
