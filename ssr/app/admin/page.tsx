@@ -1,6 +1,5 @@
 "use client";
 import {useEffect,useState} from "react";
-const URL_=process.env.NEXT_PUBLIC_SUPABASE_URL, KEY=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const ADMIN="ausiaam83@gmail.com";
 type P={id?:string;slug:string;title:string;description:string;demo_url:string;image:string;gallery:string[];featured:boolean;sort_order:number};
 const empty:P={slug:"",title:"",description:"",demo_url:"",image:"",gallery:[],featured:false,sort_order:99};
@@ -8,59 +7,24 @@ const GoogleG=()=>(<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="
 export default function Admin(){
  const [token,setToken]=useState(""),[email,setEmail]=useState(ADMIN),[pw,setPw]=useState(""),
  [list,setList]=useState<P[]>([]),[form,setForm]=useState<P>(empty),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
- const H=()=>({apikey:KEY||"",Authorization:`Bearer ${token}`,"Content-Type":"application/json",Prefer:"return=representation"});
- async function load(t=token){const r=await fetch(`${URL_}/rest/v1/portfolio_projects?select=*&order=sort_order.asc`,{headers:{apikey:KEY||"",Authorization:`Bearer ${t}`}});
-  if(r.ok)setList(await r.json());else setMsg("Load failed — run seed SQL first.");}
- // Accept a token only after Supabase confirms it belongs to the admin email.
- async function accept(t:string){
-  const r=await fetch(`${URL_}/auth/v1/user`,{headers:{apikey:KEY||"",Authorization:`Bearer ${t}`}});
-  const u=r.ok?await r.json():null;
-  if(!u||(u.email||"").toLowerCase()!==ADMIN){
-   sessionStorage.removeItem("admin_token");setToken("");
-   setMsg("Only "+ADMIN+" can sign in.");return false;}
-  sessionStorage.setItem("admin_token",t);setToken(t);setMsg("Signed in as "+ADMIN+".");load(t);return true;}
- useEffect(()=>{
-  // Google OAuth (Supabase) returns here with #access_token=... or #error_description=...
-  const h=new URLSearchParams(location.hash.replace(/^#/,""));
-  const err=h.get("error_description")||h.get("error"), at=h.get("access_token");
-  if(err||at)history.replaceState(null,"",location.pathname);
-  if(err){setMsg("Google sign-in failed: "+err);return;}
-  if(at){accept(at);return;}
-  const t=sessionStorage.getItem("admin_token");if(t)accept(t);
- },[]);
- function googleLogin(){
-  if(!URL_||!KEY){setMsg("Auth env not set yet.");return;}
-  setBusy(true);setMsg("Redirecting to Google…");
-  const redirect=encodeURIComponent(location.origin+"/admin");
-  location.href=`${URL_}/auth/v1/authorize?provider=google&redirect_to=${redirect}`;}
- async function login(e:any){e.preventDefault();
-  if(email.trim().toLowerCase()!==ADMIN){setMsg("Only "+ADMIN+" can sign in.");return;}
-  const r=await fetch(`${URL_}/auth/v1/token?grant_type=password`,{method:"POST",headers:{apikey:KEY||"","Content-Type":"application/json"},body:JSON.stringify({email,password:pw})});
-  const d=await r.json();
-  if(!r.ok||!d.access_token){setMsg(d.error_description||d.msg||"Login failed.");return;}
-  accept(d.access_token);}
- function signOut(){sessionStorage.removeItem("admin_token");setToken("");setList([]);setMsg("Signed out.");}
+ async function load(){const r=await fetch("/api/projects");
+  if(r.ok){setList(await r.json());setToken("yes");}else setToken("");}
+ useEffect(()=>{const e=new URLSearchParams(location.search).get("error");
+  if(e)setMsg(e==="only_admin"?"Only "+ADMIN+" can sign in.":e==="google_env_not_set"?"Google env not set yet.":"Google sign-in failed.");
+  load();},[]);
+ function googleLogin(){location.href="/api/auth/google";}
+ async function signOut(){await fetch("/api/auth/logout",{method:"POST"});setToken("");setList([]);setMsg("Signed out.");}
  async function save(e:any){e.preventDefault();const body={...form,gallery:form.gallery.filter(Boolean)};
-  const r=form.id?await fetch(`${URL_}/rest/v1/portfolio_projects?id=eq.${form.id}`,{method:"PATCH",headers:H(),body:JSON.stringify(body)})
-   :await fetch(`${URL_}/rest/v1/portfolio_projects`,{method:"POST",headers:H(),body:JSON.stringify(body)});
-  setMsg(r.ok?"Saved.":"Save failed: "+(await r.text()).slice(0,200));if(r.ok){setForm(empty);load();}}
+  const r=await fetch("/api/projects",{method:form.id?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  setMsg(r.ok?"Saved to Neon.":"Save failed: "+(await r.text()).slice(0,200));if(r.ok){setForm(empty);load();}}
  async function del(p:P){if(!confirm("Delete "+p.title+"?"))return;
-  const r=await fetch(`${URL_}/rest/v1/portfolio_projects?id=eq.${p.id}`,{method:"DELETE",headers:H()});
+  const r=await fetch("/api/projects?id="+p.id,{method:"DELETE"});
   setMsg(r.ok?"Deleted.":"Delete failed.");load();}
- if(!URL_||!KEY)return(<main className="wrap"><p className="mono">Protected</p><h2>Admin login</h2>
-  <div className="adminform">
-   <button className="googlebtn" type="button" disabled><GoogleG/> Continue with Google</button>
-   <p className="sub">Auth env not set yet (NEXT_PUBLIC_SUPABASE_URL / ANON_KEY). Add them in Vercel, then sign in with Google as {ADMIN}.</p>
-  </div></main>);
  if(!token)return(<main className="wrap"><p className="mono">Protected</p><h2>Admin login</h2>
   <div className="adminform">
-   <button className="googlebtn" type="button" onClick={googleLogin} disabled={busy}><GoogleG/> Continue with Google</button>
-   <p className="orline"><span>or with email</span></p>
-  </div>
-  <form className="adminform" onSubmit={login}><label>Email<input value={email} onChange={e=>setEmail(e.target.value)} required/></label>
-  <label>Password<input type="password" value={pw} onChange={e=>setPw(e.target.value)} required/></label>
-  <button className="btn" type="submit">Sign in</button>
-  <p className="sub">Admin only: {ADMIN}</p>{msg&&<p>{msg}</p>}</form></main>);
+   <button className="googlebtn" type="button" onClick={googleLogin}><GoogleG/> Continue with Google</button>
+   <p className="sub">Admin only: {ADMIN}</p>{msg&&<p>{msg}</p>}
+  </div></main>);
  const set=(k:string,v:any)=>setForm({...form,[k]:v});
  return(<main className="wrap"><p className="mono">Admin · {ADMIN}</p><h2>Projects</h2>{msg&&<p>{msg}</p>}
   <p><button className="btn" type="button" onClick={signOut}>Sign out</button></p>
