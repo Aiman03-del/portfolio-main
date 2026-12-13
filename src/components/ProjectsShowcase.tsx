@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { profileData } from "../data/profile";
+import { useProjects } from "../lib/projects";
 import ProjectCard from "./ProjectCard";
 
 export default function ProjectsShowcase() {
-  const projects = profileData.projects.filter((p) => p.featured);
+  const projects = useProjects().filter((p) => p.featured);
 
   return (
     <section id="projects" className="border-t border-neutral-200 dark:border-neutral-800">

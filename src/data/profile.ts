@@ -40,6 +40,23 @@ export const profileData = {
   ],
   projects: [
     {
+      id: "visimet",
+      title: "Visimet",
+      category: "Analytics dashboard",
+      shortDescription: "Google Analytics dashboard — sign in with Google and see your own GA4 sites, users, page views and locations in one clean view.",
+      fullDescription: "Visimet is a public Google Analytics dashboard. You sign in with your Google account and it shows only your own GA4 data: top sites ranked by users, realtime visitors, page views, locations, devices and browsers, with auto-refresh, dark mode and shareable snapshot links.",
+      techStack: ["Next.js", "Google Analytics API", "OAuth", "Cloudflare"],
+      image: "https://aiman-portfolio-ssr.vercel.app/projects/visimet-1.jpg",
+      gallery: [
+        { src: "https://aiman-portfolio-ssr.vercel.app/projects/visimet-2.jpg", label: "Dashboard" },
+        { src: "https://aiman-portfolio-ssr.vercel.app/projects/visimet-3.jpg", label: "Site details" },
+        { src: "https://aiman-portfolio-ssr.vercel.app/projects/visimet-mobile.jpg", label: "On mobile" }
+      ],
+      demoUrl: "https://visimet.pages.dev",
+      githubUrl: "",
+      featured: true
+    },
+    {
       id: "jr-sportswear",
       title: "JR Sportswear",
       category: "E-commerce store",

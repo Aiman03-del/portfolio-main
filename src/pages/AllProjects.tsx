@@ -2,15 +2,16 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, LayoutGrid, List } from "lucide-react";
-import { profileData } from "../data/profile";
+import { useProjects, type PortfolioProject } from "../lib/projects";
 import SEO from "../components/SEO";
 
-type Project = (typeof profileData.projects)[number];
+type Project = PortfolioProject;
 type View = "grid" | "index";
 
 /* Honest grouping of the real categories in profile.ts:
    product-like builds vs. brand/business sites. */
 const WEB_APP_IDS = new Set([
+  "visimet",
   "freshhire",
   "cineorbit",
   "falcon-warriors",
@@ -66,7 +67,7 @@ function ProjectThumb({
 }
 
 export default function AllProjects() {
-  const projects = profileData.projects;
+  const projects = useProjects();
   const [filter, setFilter] = useState<FilterId>("all");
   const [view, setView] = useState<View>("grid");
   const reduce = useReducedMotion();

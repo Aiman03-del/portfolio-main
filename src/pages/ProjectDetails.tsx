@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { cmsData } from "../data/cms";
-import { profileData } from "../data/profile";
+import { useProjects } from "../lib/projects";
 import SEO from "../components/SEO";
 
 type DetailProject = {
@@ -20,8 +20,9 @@ type DetailProject = {
   stats?: { label: string; value: string }[];
 };
 
-const ALL_PROJECTS: DetailProject[] = [
-  ...profileData.projects.map((p) => {
+function buildProjects(projects: ReturnType<typeof useProjects>): DetailProject[] {
+ return [
+  ...projects.map((p) => {
     const c = cmsData.projects.find((x) => x.slug === p.id);
     return {
       slug: p.id,
@@ -39,7 +40,7 @@ const ALL_PROJECTS: DetailProject[] = [
     };
   }),
   ...cmsData.projects
-    .filter((c) => !profileData.projects.some((p) => p.id === c.slug))
+    .filter((c) => !projects.some((p) => p.id === c.slug))
     .map((c) => ({
       slug: c.slug,
       title: c.title,
@@ -53,12 +54,14 @@ const ALL_PROJECTS: DetailProject[] = [
       status: c.status,
       stats: c.stats,
     })),
-];
+ ];
+}
 
 export default function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>();
   const reduce = useReducedMotion();
-  const project = ALL_PROJECTS.find((p) => p.slug === slug);
+  const allProjects = buildProjects(useProjects());
+  const project = allProjects.find((p) => p.slug === slug);
 
   const rise = (i: number) => ({
     initial: reduce ? false : { opacity: 0, y: 28 },
@@ -94,8 +97,8 @@ export default function ProjectDetails() {
     );
   }
 
-  const idx = ALL_PROJECTS.findIndex((p) => p.slug === project.slug);
-  const next = ALL_PROJECTS[(idx + 1) % ALL_PROJECTS.length];
+  const idx = allProjects.findIndex((p) => p.slug === project.slug);
+  const next = allProjects[(idx + 1) % allProjects.length];
   const category = project.category;
   const image = project.image;
   const nextImage = next.image;
@@ -117,7 +120,7 @@ export default function ProjectDetails() {
       .map((s) => ({ label: s.label, value: s.value })),
     {
       label: "Project",
-      value: `${String(idx + 1).padStart(2, "0")} / ${String(ALL_PROJECTS.length).padStart(2, "0")}`,
+      value: `${String(idx + 1).padStart(2, "0")} / ${String(allProjects.length).padStart(2, "0")}`,
     },
   ];
 
