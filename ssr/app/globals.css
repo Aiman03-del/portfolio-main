@@ -20,3 +20,10 @@ footer{padding:32px 5vw;border-top:1px solid var(--line);color:var(--grey);font-
 .adminform{display:grid;gap:16px;max-width:640px}.adminform label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .adminform input,.adminform textarea{padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:400}
 .adminform textarea{min-height:90px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.tag{font-size:12px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--cream-light)}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700}.live i{width:8px;height:8px;border-radius:50%;background:#1a9e4b;display:block}
+.ic{width:16px;height:16px;vertical-align:-3px;margin-left:6px}.star{color:var(--accent)}
+@media(max-width:760px){.nav{padding:14px 5vw;flex-wrap:wrap;gap:10px}nav{gap:14px;font-size:13px}.cta{padding:8px 12px}
+.hero{padding:7vh 6vw}h1{font-size:clamp(44px,15vw,72px)}.sub{font-size:16px}.wrap{padding:6vh 6vw}
+.row{gap:20px;padding:28px 0}.row h3{font-size:30px}.grid{grid-template-columns:1fr;gap:20px}
+.btn{width:100%;text-align:center}footer{padding:24px 6vw}}
