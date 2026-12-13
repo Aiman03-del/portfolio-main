@@ -8,7 +8,7 @@ export default function Admin(){
  const [token,setToken]=useState(""),[email,setEmail]=useState(ADMIN),[pw,setPw]=useState(""),
  [list,setList]=useState<P[]>([]),[form,setForm]=useState<P>(empty),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false);
  async function load(){const r=await fetch("/api/projects");
-  if(r.ok){setList(await r.json());setToken("yes");}else setToken("");}
+  if(r.ok){const d=await r.json();setList(Array.isArray(d)?d:(d.projects||[]));setToken("yes");if(d.error)setMsg("Signed in. Database unavailable: "+(d.detail||d.error)+" — fix DATABASE_URL in Vercel.");}else setToken("");}
  useEffect(()=>{const e=new URLSearchParams(location.search).get("error");
   if(e)setMsg(e==="only_admin"?"Only "+ADMIN+" can sign in.":e==="google_env_not_set"?"Google env not set yet.":"Google sign-in failed.");
   load();},[]);

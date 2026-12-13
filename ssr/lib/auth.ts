@@ -1,6 +1,6 @@
 import crypto from "crypto";
 export const ADMIN="ausiaam83@gmail.com";
-const secret=()=>process.env.ADMIN_SESSION_SECRET||process.env.DATABASE_URL||"dev-secret";
+const secret=()=>process.env.ADMIN_SESSION_SECRET||process.env.GOOGLE_CLIENT_SECRET||"dev-secret";
 export function makeSession(email:string){const p=Buffer.from(JSON.stringify({email,exp:Date.now()+7*864e5})).toString("base64url");
  const s=crypto.createHmac("sha256",secret()).update(p).digest("base64url");return p+"."+s;}
 export function isAdmin(req:Request){const c=req.headers.get("cookie")||"";const m=c.match(/admin_session=([^;]+)/);if(!m)return false;
