@@ -18,4 +18,5 @@ export async function ensureTable(){
  try{await sql(`update portfolio_projects set description='eFootball tournament platform — fixtures, brackets, points tables and player profiles for a gaming community.' where slug='falcon' and description ilike '%cricket%'`);}catch(e){console.error('cleanup',e);}
  try{await sql(`update portfolio_projects set description='Team workspace — boards, Kanban tasks and group chat in one place.' where slug='brainiacs' and description ilike '%coaching%'`);}catch(e){console.error('cleanup',e);}
  try{await sql(`update portfolio_projects set description='Music streaming app — trending tracks, artist pages, playlists, synced lyrics and an AI song finder.' where slug='wavvy' and description ilike '%streaming UI%'`);}catch(e){console.error('cleanup',e);}
+ try{await sql(`update portfolio_projects set demo_url='https://myresumly.vercel.app' where slug='resumly' and demo_url in ('https://resumly.pages.dev','https://resumly.pages.dev/')`);}catch(e){console.error('cleanup',e);}
 }
