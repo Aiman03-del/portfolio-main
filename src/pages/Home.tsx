@@ -5,7 +5,7 @@ import { SiNextdotjs, SiReact, SiSupabase, SiTailwindcss, SiTypescript } from "r
 
 gsap.registerPlugin(ScrollTrigger);
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import WhatsAppForm from "../components/WhatsAppForm";
 import Reviews from "../components/Reviews";
 import SEO from "../components/SEO";
@@ -371,142 +371,6 @@ const faqs = [
   },
 ];
 
-
-/* Professional row slider: auto-advances every 2s with a smooth slide,
-   loops back to the start, pauses on hover / touch / drag / focus and
-   resumes after. Manual swipe, drag and prev/next controls all work.
-   Auto-play is off when the user prefers reduced motion. */
-function ProfessionalSlider({ children }: { children: React.ReactNode }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
-  const pausedRef = useRef(false);
-  const resumeTimer = useRef<number | undefined>(undefined);
-  const dragRef = useRef<{ startX: number; startScroll: number; moved: boolean } | null>(null);
-
-  const slides = () =>
-    Array.from(trackRef.current?.children ?? []) as HTMLElement[];
-
-  const goTo = (i: number, smooth = true) => {
-    const track = trackRef.current;
-    const items = slides();
-    if (!track || items.length === 0) return;
-    const next = ((i % items.length) + items.length) % items.length;
-    setIndex(next);
-    track.scrollTo({
-      left: items[next].offsetLeft - track.offsetLeft,
-      behavior: smooth ? "smooth" : "auto",
-    });
-  };
-
-  const pause = () => {
-    pausedRef.current = true;
-    window.clearTimeout(resumeTimer.current);
-  };
-  const resumeSoon = (delay = 4000) => {
-    window.clearTimeout(resumeTimer.current);
-    resumeTimer.current = window.setTimeout(() => {
-      pausedRef.current = false;
-    }, delay);
-  };
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      if (pausedRef.current || document.hidden) return;
-      setIndex((cur) => {
-        const items = slides();
-        const track = trackRef.current;
-        if (!track || items.length === 0) return cur;
-        const next = (cur + 1) % items.length;
-        track.scrollTo({
-          left: items[next].offsetLeft - track.offsetLeft,
-          behavior: "smooth",
-        });
-        return next;
-      });
-    }, 2000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const onScroll = () => {
-    const track = trackRef.current;
-    if (!track) return;
-    const items = slides();
-    let nearest = 0;
-    let best = Infinity;
-    items.forEach((el, i) => {
-      const d = Math.abs(el.offsetLeft - track.offsetLeft - track.scrollLeft);
-      if (d < best) { best = d; nearest = i; }
-    });
-    setIndex(nearest);
-  };
-
-  const count = Array.isArray(children) ? children.length : 1;
-
-  return (
-    <div className="relative">
-      <div className="mb-4 flex items-center justify-end gap-2">
-        <button
-          type="button"
-          aria-label="Previous professional project"
-          onClick={() => { pause(); goTo(index - 1); resumeSoon(); }}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white transition-transform hover:-translate-y-0.5"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          aria-label="Next professional project"
-          onClick={() => { pause(); goTo(index + 1); resumeSoon(); }}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white transition-transform hover:-translate-y-0.5"
-        >
-          <ArrowRight className="h-4 w-4" />
-        </button>
-      </div>
-      <div
-        ref={trackRef}
-        onScroll={onScroll}
-        onMouseEnter={pause}
-        onMouseLeave={() => resumeSoon(1200)}
-        onTouchStart={pause}
-        onTouchEnd={() => resumeSoon()}
-        onFocus={pause}
-        onBlur={() => resumeSoon(1200)}
-        onPointerDown={(e) => {
-          if (e.pointerType !== "mouse") return;
-          dragRef.current = { startX: e.clientX, startScroll: trackRef.current?.scrollLeft ?? 0, moved: false };
-          pause();
-        }}
-        onPointerMove={(e) => {
-          const drag = dragRef.current;
-          const track = trackRef.current;
-          if (!drag || !track) return;
-          const dx = e.clientX - drag.startX;
-          if (Math.abs(dx) > 4) drag.moved = true;
-          track.scrollLeft = drag.startScroll - dx;
-        }}
-        onPointerUp={() => { dragRef.current = null; resumeSoon(); }}
-        onPointerCancel={() => { dragRef.current = null; resumeSoon(); }}
-        className="flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {children}
-      </div>
-      <div className="mt-1 flex justify-center gap-2" role="tablist" aria-label="Professional projects">
-        {Array.from({ length: count }).map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            role="tab"
-            aria-selected={index === i}
-            aria-label={`Show professional project ${i + 1}`}
-            onClick={() => { pause(); goTo(i); resumeSoon(); }}
-            className={`h-2 rounded-full transition-all duration-500 ${index === i ? "w-8 bg-orange" : "w-2 bg-ink/25"}`}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function Home() {
   const [work, setWork] = useState<Work[]>(() => buildFeatured(FALLBACK_TOP));
@@ -1181,12 +1045,11 @@ export default function Home() {
         </h2>
         <p data-reveal className="mt-4 max-w-xl leading-relaxed text-ink/80">
           Paid internship at Growthly IT (Aug 2025 – Jan 2026) in a 4-person
-          team, and paid client work. Kept separate from my personal projects
-          below — scroll sideways for both.
+          team, and paid client projects. Kept separate from my personal
+          projects below.
         </p>
-        <div className="mt-10">
-        <ProfessionalSlider>
-        <article className="relative grid min-w-[88%] snap-start overflow-hidden rounded-3xl border border-ink bg-ink p-2 text-white sm:min-w-[80%] lg:min-w-[76%] lg:grid-cols-[42%_58%]">
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+        <article className="relative flex flex-col overflow-hidden rounded-3xl border border-ink bg-ink p-2 text-white">
           <div className="flex flex-col px-5 py-7 sm:px-8 sm:py-9 lg:pr-10">
             <div className="flex items-center justify-between font-mono text-xs">
               <span className="text-white/60">Growthly IT · Remote</span>
@@ -1242,7 +1105,7 @@ export default function Home() {
             to={`/projects/${professionalWork.slug}`}
             aria-label={`${professionalWork.title} case study`}
             data-cursor-label="View project"
-            className="group relative block self-center overflow-hidden rounded-[18px]"
+            className="group relative mt-auto block overflow-hidden rounded-[18px]"
           >
             <img
               src={professionalWork.image}
@@ -1252,7 +1115,7 @@ export default function Home() {
             />
           </Link>
         </article>
-        <article className="relative grid min-w-[88%] snap-start overflow-hidden rounded-3xl border border-line bg-beige p-2 text-ink sm:min-w-[80%] lg:min-w-[76%] lg:grid-cols-[42%_58%]">
+        <article className="relative flex flex-col overflow-hidden rounded-3xl border border-line bg-beige p-2 text-ink">
           <div className="flex flex-col px-5 py-7 sm:px-8 sm:py-9 lg:pr-10">
             <div className="flex items-center justify-between font-mono text-xs">
               <span className="text-grey">Paid client project</span>
@@ -1298,7 +1161,7 @@ export default function Home() {
             rel="noreferrer"
             aria-label="Mahi Bakery live site"
             data-cursor-label="View project"
-            className="group relative block self-center overflow-hidden rounded-[18px]"
+            className="group relative mt-auto block overflow-hidden rounded-[18px]"
           >
             <img
               src="/projects/gallery/mahi-bakery-1.jpg"
@@ -1308,7 +1171,91 @@ export default function Home() {
             />
           </a>
         </article>
-        </ProfessionalSlider>
+        {[
+          {
+            title: "JR Sportswear",
+            category: "E-commerce store",
+            subtitle: "Sportswear shop with custom jersey ordering",
+            description:
+              "My first paid client project — a full e-commerce store for a sportswear shop, with products, custom jersey orders, accounts, an admin panel and order management. It takes real orders for the shop.",
+            tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+            image: "/projects/gallery/jr-sportswear-1.jpg",
+            alt: "JR Sportswear laptop mockup",
+            live: "https://jr-sportswear.vercel.app/",
+            detail: "/projects/jr-sportswear",
+            dark: true,
+          },
+          {
+            title: "Falcon Warriors",
+            category: "Tournament platform",
+            subtitle: "eFootball tournaments for a real player community",
+            description:
+              "A paid tournament platform for an eFootball community — player profiles, match results, brackets, leaderboards and an admin panel that runs their real tournaments.",
+            tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+            image: "/projects/gallery/falcon-warriors-1.jpg",
+            alt: "Falcon Warriors laptop mockup",
+            live: "https://falcon-warriors.vercel.app/",
+            detail: "/projects/falcon-warriors",
+            dark: false,
+          },
+        ].map((proj) => (
+          <article
+            key={proj.title}
+            className={`relative flex flex-col overflow-hidden rounded-3xl border p-2 ${proj.dark ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"}`}
+          >
+            <div className="flex flex-col px-5 py-7 sm:px-8 sm:py-9">
+              <div className="flex items-center justify-between font-mono text-xs">
+                <span className={proj.dark ? "text-white/60" : "text-grey"}>Paid client project</span>
+                <span className={proj.dark ? "text-white/60" : "text-grey"}>{proj.category}</span>
+              </div>
+              <h3 className="mt-12 text-5xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-6xl">
+                {proj.title}
+              </h3>
+              <p className={`mt-3 font-mono text-[13px] ${proj.dark ? "text-white/60" : "text-grey"}`}>
+                {proj.subtitle}
+              </p>
+              <p className={`mt-5 max-w-md leading-relaxed ${proj.dark ? "text-white/85" : "text-ink/80"}`}>
+                {proj.description}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {proj.tags.map((t) => (
+                  <span
+                    key={t}
+                    className={`rounded-full border px-3.5 py-1.5 text-[13px] ${proj.dark ? "border-white/25" : "border-ink/20"}`}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className={`mt-12 flex flex-wrap items-end justify-between gap-5 border-t pt-6 ${proj.dark ? "border-white/15" : "border-ink/10"}`}>
+                <div>
+                  <p className="text-2xl leading-none font-bold tracking-[-0.03em] text-orange">
+                    Paid project
+                  </p>
+                  <p className={`mt-2 max-w-[220px] font-mono text-xs leading-relaxed ${proj.dark ? "text-white/60" : "text-grey"}`}>
+                    client work · live for a real business
+                  </p>
+                </div>
+                <PillButton href={proj.live} variant={proj.dark ? "white" : "black"} external>
+                  View live site
+                </PillButton>
+              </div>
+            </div>
+            <Link
+              to={proj.detail}
+              aria-label={`${proj.title} case study`}
+              data-cursor-label="View project"
+              className="group relative mt-auto block overflow-hidden rounded-[18px]"
+            >
+              <img
+                src={proj.image}
+                alt={proj.alt}
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </Link>
+          </article>
+        ))}
         </div>
       </section>
 
@@ -1397,7 +1344,7 @@ export default function Home() {
                   to={`/projects/${p.slug}`}
                   aria-label={`${p.title} case study`}
                   data-cursor-label="View project"
-                  className="group relative block self-center overflow-hidden rounded-[18px]"
+                  className="group relative mt-auto block overflow-hidden rounded-[18px]"
                 >
                   <img
                     src={p.image}
