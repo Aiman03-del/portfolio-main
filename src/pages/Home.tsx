@@ -5,7 +5,7 @@ import { SiNextdotjs, SiReact, SiSupabase, SiTailwindcss, SiTypescript } from "r
 
 gsap.registerPlugin(ScrollTrigger);
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import WhatsAppForm from "../components/WhatsAppForm";
 import Reviews from "../components/Reviews";
 import SEO from "../components/SEO";
@@ -370,6 +370,143 @@ const faqs = [
     a: "You review the site as it takes shape, and I fix what does not match what we agreed. After launch I can stay on for updates, small changes and technical help.",
   },
 ];
+
+
+/* Professional row slider: auto-advances every 2s with a smooth slide,
+   loops back to the start, pauses on hover / touch / drag / focus and
+   resumes after. Manual swipe, drag and prev/next controls all work.
+   Auto-play is off when the user prefers reduced motion. */
+function ProfessionalSlider({ children }: { children: React.ReactNode }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const pausedRef = useRef(false);
+  const resumeTimer = useRef<number | undefined>(undefined);
+  const dragRef = useRef<{ startX: number; startScroll: number; moved: boolean } | null>(null);
+
+  const slides = () =>
+    Array.from(trackRef.current?.children ?? []) as HTMLElement[];
+
+  const goTo = (i: number, smooth = true) => {
+    const track = trackRef.current;
+    const items = slides();
+    if (!track || items.length === 0) return;
+    const next = ((i % items.length) + items.length) % items.length;
+    setIndex(next);
+    track.scrollTo({
+      left: items[next].offsetLeft - track.offsetLeft,
+      behavior: smooth ? "smooth" : "auto",
+    });
+  };
+
+  const pause = () => {
+    pausedRef.current = true;
+    window.clearTimeout(resumeTimer.current);
+  };
+  const resumeSoon = (delay = 4000) => {
+    window.clearTimeout(resumeTimer.current);
+    resumeTimer.current = window.setTimeout(() => {
+      pausedRef.current = false;
+    }, delay);
+  };
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (pausedRef.current || document.hidden) return;
+      setIndex((cur) => {
+        const items = slides();
+        const track = trackRef.current;
+        if (!track || items.length === 0) return cur;
+        const next = (cur + 1) % items.length;
+        track.scrollTo({
+          left: items[next].offsetLeft - track.offsetLeft,
+          behavior: "smooth",
+        });
+        return next;
+      });
+    }, 2000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const onScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const items = slides();
+    let nearest = 0;
+    let best = Infinity;
+    items.forEach((el, i) => {
+      const d = Math.abs(el.offsetLeft - track.offsetLeft - track.scrollLeft);
+      if (d < best) { best = d; nearest = i; }
+    });
+    setIndex(nearest);
+  };
+
+  const count = Array.isArray(children) ? children.length : 1;
+
+  return (
+    <div className="relative">
+      <div className="mb-4 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          aria-label="Previous professional project"
+          onClick={() => { pause(); goTo(index - 1); resumeSoon(); }}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white transition-transform hover:-translate-y-0.5"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          aria-label="Next professional project"
+          onClick={() => { pause(); goTo(index + 1); resumeSoon(); }}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white transition-transform hover:-translate-y-0.5"
+        >
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+      <div
+        ref={trackRef}
+        onScroll={onScroll}
+        onMouseEnter={pause}
+        onMouseLeave={() => resumeSoon(1200)}
+        onTouchStart={pause}
+        onTouchEnd={() => resumeSoon()}
+        onFocus={pause}
+        onBlur={() => resumeSoon(1200)}
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse") return;
+          dragRef.current = { startX: e.clientX, startScroll: trackRef.current?.scrollLeft ?? 0, moved: false };
+          pause();
+        }}
+        onPointerMove={(e) => {
+          const drag = dragRef.current;
+          const track = trackRef.current;
+          if (!drag || !track) return;
+          const dx = e.clientX - drag.startX;
+          if (Math.abs(dx) > 4) drag.moved = true;
+          track.scrollLeft = drag.startScroll - dx;
+        }}
+        onPointerUp={() => { dragRef.current = null; resumeSoon(); }}
+        onPointerCancel={() => { dragRef.current = null; resumeSoon(); }}
+        className="flex cursor-grab snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {children}
+      </div>
+      <div className="mt-1 flex justify-center gap-2" role="tablist" aria-label="Professional projects">
+        {Array.from({ length: count }).map((_, i) => (
+          <button
+            key={i}
+            type="button"
+            role="tab"
+            aria-selected={index === i}
+            aria-label={`Show professional project ${i + 1}`}
+            onClick={() => { pause(); goTo(i); resumeSoon(); }}
+            className={`h-2 rounded-full transition-all duration-500 ${index === i ? "w-8 bg-orange" : "w-2 bg-ink/25"}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   const [work, setWork] = useState<Work[]>(() => buildFeatured(FALLBACK_TOP));
@@ -1047,7 +1184,8 @@ export default function Home() {
           team, and paid client work. Kept separate from my personal projects
           below — scroll sideways for both.
         </p>
-        <div className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="mt-10">
+        <ProfessionalSlider>
         <article className="relative grid min-w-[88%] snap-start overflow-hidden rounded-3xl border border-ink bg-ink p-2 text-white sm:min-w-[80%] lg:min-w-[76%] lg:grid-cols-[42%_58%]">
           <div className="flex flex-col px-5 py-7 sm:px-8 sm:py-9 lg:pr-10">
             <div className="flex items-center justify-between font-mono text-xs">
@@ -1164,12 +1302,13 @@ export default function Home() {
           >
             <img
               src="/projects/gallery/mahi-bakery-1.jpg"
-              alt="Mahi Bakery screenshot"
+              alt="Mahi Bakery laptop and mobile mockup"
               loading="lazy"
               className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
           </a>
         </article>
+        </ProfessionalSlider>
         </div>
       </section>
 
