@@ -58,6 +58,14 @@ export default function Chatbot() {
   useEffect(() => {
     if (isOpen) inputRef.current?.focus();
   }, [isOpen]);
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen]);
 
   const typeOut = useCallback((full: string, actions?: boolean) => {
     setMessages((prev) => [...prev, { role: "model", text: "", time: now(), actions }]);
@@ -197,7 +205,7 @@ export default function Chatbot() {
             </div>
 
             {/* Messages */}
-            <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
+            <div ref={scrollRef} className="min-h-0 flex-1 touch-pan-y space-y-4 overflow-y-auto overscroll-contain px-4 py-5 [-webkit-overflow-scrolling:touch]">
               {messages.map((msg, i) =>
                 msg.role === "user" ? (
                   <div key={i} className="flex flex-col items-end">
@@ -214,7 +222,7 @@ export default function Chatbot() {
                       className="mt-1 h-8 w-8 shrink-0 rounded-full object-cover object-top"
                     />
                     <div className="min-w-0 max-w-[85%]">
-                      <div className="rounded-3xl rounded-tl-md border border-line/60 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm [&_a]:font-semibold [&_a]:text-orange [&_a]:underline [&_a]:underline-offset-2 [&_li]:ml-4 [&_li]:list-disc [&_p]:mb-2 [&_p:last-child]:mb-0 [&_ul]:mb-2">
+                      <div className="rounded-3xl rounded-tl-md border border-line/60 bg-white px-4 py-3 text-sm leading-relaxed shadow-sm [&_a]:font-semibold [&_a]:text-orange [&_a]:underline [&_a]:underline-offset-2 [&_li]:ml-4 [&_li]:list-disc [&_p]:mb-2 [&_p:last-child]:mb-0 [&_ul]:mb-2 [&_table]:block [&_table]:w-full [&_thead]:hidden [&_tbody]:block [&_tr]:mb-3 [&_tr]:block [&_tr]:rounded-2xl [&_tr]:border [&_tr]:border-line [&_tr]:bg-cream-light [&_tr]:p-3 [&_tr:last-child]:mb-0 [&_td]:block [&_td]:py-0.5 [&_td:first-child]:font-bold [&_td_a]:mr-2 [&_td_a]:mt-1 [&_td_a]:inline-block [&_td_a]:rounded-full [&_td_a]:border [&_td_a]:border-orange/40 [&_td_a]:px-2.5 [&_td_a]:py-0.5 [&_td_a]:text-xs [&_td_a]:no-underline">
                         <ReactMarkdown
                           remarkPlugins={[remarkGfm]}
                           components={{
@@ -280,13 +288,13 @@ export default function Chatbot() {
             </div>
 
             {/* Suggestion chips */}
-            <div className="flex flex-wrap gap-2 px-4 pb-3">
+            <div className="flex flex-nowrap gap-2 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {chips.map((c) => (
                 <button
                   key={c.label}
                   onClick={() => send(c.q)}
                   disabled={busy}
-                  className="rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium transition-colors hover:border-orange hover:text-orange disabled:opacity-50"
+                  className="shrink-0 whitespace-nowrap rounded-full border border-line bg-white px-3.5 py-1.5 text-xs font-medium transition-colors hover:border-orange hover:text-orange disabled:opacity-50"
                 >
                   {c.label}
                 </button>
