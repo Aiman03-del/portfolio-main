@@ -5,8 +5,10 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
  * Top portfolio projects by visitors (last 28 days, same range Visimet
  * shows by default), from the Google Analytics Data API.
  *
- * JR Sportswear and FreshHire are pinned first on the home page, so they
- * are excluded here; this endpoint ranks the rest.
+ * FreshHire is pinned first on the home page, and Professional Work
+ * projects (AviHire, Mahi Bakery, JR Sportswear, Falcon Warriors) must
+ * never appear in Selected Work, so all of those are excluded here;
+ * this endpoint ranks the rest.
  *
  * To enable live data, set in Vercel (server-only, never exposed):
  *   GA_SERVICE_ACCOUNT_EMAIL  service account with Viewer access to the
@@ -20,7 +22,15 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
  * source: "fallback" — it never invents traffic numbers.
  */
 
-const PINNED = new Set(["jr-sportswear", "freshhire"]);
+const PINNED = new Set(["freshhire"]);
+
+/* Professional Work slugs: shown in their own section, never Selected. */
+const PROFESSIONAL_SLUGS = new Set([
+  "avihire",
+  "mahi-bakery",
+  "jr-sportswear",
+  "falcon-warriors",
+]);
 
 const DEFAULT_PROPERTIES: Record<string, string> = {
   "jr-sportswear": "569278444",
@@ -32,7 +42,7 @@ const DEFAULT_PROPERTIES: Record<string, string> = {
   "aimanos-pro": "569252530",
 };
 
-const FALLBACK_TOP = ["visimet", "wicketline", "falcon-warriors", "wavvy"];
+const FALLBACK_TOP = ["visimet", "wicketline", "wavvy", "cineorbit"];
 
 function properties(): Record<string, string> {
   const merged = { ...DEFAULT_PROPERTIES };
@@ -127,7 +137,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     }
     const entries = Object.entries(properties()).filter(
-      ([slug]) => !PINNED.has(slug),
+      ([slug]) => !PINNED.has(slug) && !PROFESSIONAL_SLUGS.has(slug),
     );
     const ranking = (
       await Promise.all(
