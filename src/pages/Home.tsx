@@ -117,8 +117,8 @@ const professionalWork: Work = {
   theme: "black",
 };
 
-/* Featured projects: JR Sportswear and FreshHire are pinned first, then
-   the top four projects by visitors (last 28 days) from Google Analytics
+/* Featured projects (four total): JR Sportswear and FreshHire are pinned
+   first, then the top projects by visitors (last 28 days) from Google Analytics
    via /api/top-projects — the same data Visimet shows. The ranking can
    change as traffic changes; FALLBACK_TOP is used until the ranking
    loads or if analytics is not configured. */
@@ -274,7 +274,7 @@ function buildFeatured(topSlugs: string[]): Work[] {
   const seen = new Set(pinnedWork.map((p) => p.slug));
   const picked: Work[] = [];
   for (const slug of [...topSlugs, ...FALLBACK_TOP]) {
-    if (picked.length >= 4) break;
+    if (picked.length >= 2) break;
     const item = candidateWork[slug];
     if (!item || seen.has(slug)) continue;
     seen.add(slug);
@@ -1039,14 +1039,15 @@ export default function Home() {
       <section id="experience" className="scroll-mt-6 px-2 pt-24 sm:px-4 sm:pt-32">
         <p data-reveal className="mono-label text-orange-dark">— Professional experience</p>
         <h2 data-reveal className="mt-3 text-5xl font-bold tracking-[-0.04em] sm:text-6xl lg:text-[64px]">
-          Internship work
+          Professional work
         </h2>
         <p data-reveal className="mt-4 max-w-xl leading-relaxed text-ink/80">
-          Paid internship at Growthly IT (Aug 2025 – Jan 2026), working in a
-          4-person team. This is team work, kept separate from my personal
-          projects below.
+          Paid internship at Growthly IT (Aug 2025 – Jan 2026) in a 4-person
+          team, and paid client work. Kept separate from my personal projects
+          below — scroll sideways for both.
         </p>
-        <article className="relative mt-10 grid overflow-hidden rounded-3xl border border-ink bg-ink p-2 text-white lg:grid-cols-[42%_58%]">
+        <div className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <article className="relative grid min-w-[88%] snap-start overflow-hidden rounded-3xl border border-ink bg-ink p-2 text-white sm:min-w-[80%] lg:min-w-[76%] lg:grid-cols-[42%_58%]">
           <div className="flex flex-col px-5 py-7 sm:px-8 sm:py-9 lg:pr-10">
             <div className="flex items-center justify-between font-mono text-xs">
               <span className="text-white/60">Growthly IT · Remote</span>
@@ -1064,6 +1065,26 @@ export default function Home() {
                 </span>
               ))}
             </div>
+            <a
+              href="/internship-certificate.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="group mt-8 flex items-center gap-4 rounded-2xl border border-white/15 p-3 transition-colors hover:border-white/40"
+            >
+              <img
+                src="/internship-certificate.jpg"
+                alt="Growthly IT internship certificate"
+                loading="lazy"
+                className="h-16 w-24 shrink-0 rounded-lg object-cover object-top"
+              />
+              <span>
+                <span className="block text-sm font-medium">Internship certificate</span>
+                <span className="mt-0.5 block font-mono text-xs text-white/60">
+                  Growthly IT · Web Developer Intern · view / download PDF
+                </span>
+              </span>
+              <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
             <div className="mt-12 flex flex-wrap items-end justify-between gap-5 border-t border-white/15 pt-6 lg:mt-auto">
               <div>
                 <p className="text-5xl leading-none font-bold tracking-[-0.03em] text-orange">
@@ -1092,6 +1113,63 @@ export default function Home() {
             />
           </Link>
         </article>
+        <article className="relative grid min-w-[88%] snap-start overflow-hidden rounded-3xl border border-line bg-beige p-2 text-ink sm:min-w-[80%] lg:min-w-[76%] lg:grid-cols-[42%_58%]">
+          <div className="flex flex-col px-5 py-7 sm:px-8 sm:py-9 lg:pr-10">
+            <div className="flex items-center justify-between font-mono text-xs">
+              <span className="text-grey">Paid client project</span>
+              <span className="text-grey">Bakery management system</span>
+            </div>
+            <h3 className="mt-12 text-5xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-6xl">
+              Mahi Bakery
+            </h3>
+            <p className="mt-3 font-mono text-[13px] text-grey">
+              Daily sales, salesman orders and stock for a real bakery
+            </p>
+            <p className="mt-5 max-w-md leading-relaxed text-ink/80">
+              A working bakery needed its daily sale, salesman orders, items and
+              ingredients tracked in one place instead of paper notebooks. I built
+              the full system — dashboard, daily expense and usage records, and
+              separate private workspaces for each user — and it runs the shop's
+              real data every day.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["React", "Node.js", "Express", "MongoDB"].map((t) => (
+                <span key={t} className="rounded-full border border-ink/20 px-3.5 py-1.5 text-[13px]">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="mt-12 flex flex-wrap items-end justify-between gap-5 border-t border-ink/10 pt-6 lg:mt-auto">
+              <div>
+                <p className="text-5xl leading-none font-bold tracking-[-0.03em] text-orange">
+                  ৳15,000
+                </p>
+                <p className="mt-2 max-w-[220px] font-mono text-xs leading-relaxed text-grey">
+                  project budget · paid client work
+                </p>
+              </div>
+              <PillButton href="https://mahi-bakery-frontend.vercel.app/" variant="black" external>
+                View live site
+              </PillButton>
+            </div>
+          </div>
+          <a
+            href="https://mahi-bakery-frontend.vercel.app/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Mahi Bakery live site"
+            data-cursor-label="View project"
+            className="group relative block self-center overflow-hidden rounded-[18px]"
+          >
+            <img
+              src="/projects/gallery/mahi-bakery-1.jpg"
+              alt="Mahi Bakery screenshot"
+              loading="lazy"
+              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </a>
+        </article>
+        </div>
       </section>
 
       {/* ---------- SELECTED WORK ---------- */}
