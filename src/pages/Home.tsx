@@ -7,6 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Minus, Plus } from "lucide-react";
 import WhatsAppForm from "../components/WhatsAppForm";
+import Reviews from "../components/Reviews";
 import SEO from "../components/SEO";
 import { ACCENT_THEMES, getStoredAccentTheme, setAccentTheme } from "../lib/theme";
 
@@ -1284,6 +1285,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <Reviews />
 
       {/* ---------- SERVICES ---------- */}
       <section id="services" ref={servicesRef} className="relative scroll-mt-6 px-2 pt-24 sm:px-4 sm:pt-32">
