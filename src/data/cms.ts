@@ -102,7 +102,7 @@ export const cmsData: CmsData = {
       tags: ["React", "TypeScript", "Web Audio API"],
       image: "/projects/gallery/fourier-1.jpg",
       status: "Live",
-      demoUrl: "https://fourier-1.vercel.app/",
+      demoUrl: "",
       stats: [{ label: "Type", value: "Audio tool" }]
     },
     {
@@ -114,7 +114,7 @@ export const cmsData: CmsData = {
       tags: ["React", "TypeScript", "Tailwind CSS"],
       image: "/projects/gallery/glowify-1.jpg",
       status: "Live",
-      demoUrl: "https://glowify-phi.vercel.app",
+      demoUrl: "",
       githubUrl: "https://github.com/Aiman03-del/Glowify",
       stats: [{ label: "Type", value: "E-commerce front end" }]
     },
@@ -127,7 +127,7 @@ export const cmsData: CmsData = {
       tags: ["React", "TypeScript", "Tailwind CSS"],
       image: "/projects/gallery/l-or-sombre-1.jpg",
       status: "Live",
-      demoUrl: "https://l-or-sombre.vercel.app",
+      demoUrl: "",
       githubUrl: "https://github.com/Aiman03-del/L-OR-SOMBRE",
       stats: [{ label: "Type", value: "Brand website" }]
     },
@@ -136,18 +136,18 @@ export const cmsData: CmsData = {
       slug: "healers",
       title: "Healers",
       description: "A music streaming app with playlists, trending tracks and search.",
-      longDescription: "Healers is a music streaming app with trending playlists, new releases, song and artist search, and a dark player-style interface.",
+      longDescription: "Healers is a clinic and healthcare website with service pages, doctor profiles and appointment booking.",
       tags: ["React", "TypeScript", "Tailwind CSS"],
       image: "/projects/gallery/healers-1.jpg",
       status: "Live",
-      demoUrl: "https://healers1.netlify.app",
+      demoUrl: "",
       githubUrl: "https://github.com/Aiman03-del/Healers",
       stats: [{ label: "Type", value: "Music streaming app" }]
     },
     {
       id: "noir-expresso",
       slug: "noir-expresso",
-      title: "Noir Expresso",
+      title: "Noir Espresso",
       description: "A landing page for a coffee brand.",
       longDescription: "A coffee brand landing page with a dark theme, product showcase and menu sections.",
       tags: ["React", "TypeScript", "Tailwind CSS"],

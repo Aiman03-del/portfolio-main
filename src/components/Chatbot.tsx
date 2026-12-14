@@ -133,7 +133,7 @@ export default function Chatbot() {
             whileTap={{ scale: 0.96 }}
             onClick={() => setIsOpen(true)}
             aria-label="Ask Aiman — open chat"
-            className="fixed right-5 bottom-5 z-[60] flex items-center gap-2.5 rounded-full bg-ink py-1.5 pr-5 pl-1.5 text-white shadow-[0_16px_40px_rgba(17,17,16,0.28)] sm:right-6 sm:bottom-6"
+            className="fixed right-4 bottom-4 z-[60] flex items-center gap-2.5 rounded-full bg-ink p-1.5 text-white shadow-[0_16px_40px_rgba(17,17,16,0.28)] sm:right-6 sm:bottom-6 sm:py-1.5 sm:pr-5 sm:pl-1.5"
           >
             <span className="relative">
               <img
@@ -146,7 +146,7 @@ export default function Chatbot() {
                 <span className="relative h-3 w-3 rounded-full border-2 border-ink bg-green-500" />
               </span>
             </span>
-            <span className="text-sm font-semibold">Ask Aiman</span>
+            <span className="hidden text-sm font-semibold sm:inline">Ask Aiman</span>
           </motion.button>
         )}
       </AnimatePresence>

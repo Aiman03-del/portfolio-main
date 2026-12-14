@@ -46,11 +46,11 @@ export const profileData = {
       shortDescription: "Google Analytics dashboard — sign in with Google and see your own GA4 sites, users, page views and locations in one clean view.",
       fullDescription: "Visimet is a public Google Analytics dashboard. You sign in with your Google account and it shows only your own GA4 data: top sites ranked by users, realtime visitors, page views, locations, devices and browsers, with auto-refresh, dark mode and shareable snapshot links.",
       techStack: ["Next.js", "Google Analytics API", "OAuth", "Cloudflare"],
-      image: "https://aiman-portfolio-ssr.vercel.app/projects/visimet-1.jpg",
+      image: "/projects/gallery/visimet-1.jpg",
       gallery: [
-        { src: "https://aiman-portfolio-ssr.vercel.app/projects/visimet-2.jpg", label: "Dashboard" },
-        { src: "https://aiman-portfolio-ssr.vercel.app/projects/visimet-3.jpg", label: "Site details" },
-        { src: "https://aiman-portfolio-ssr.vercel.app/projects/visimet-mobile.jpg", label: "On mobile" }
+        { src: "/projects/gallery/visimet-2.jpg", label: "Dashboard" },
+        { src: "/projects/gallery/visimet-3.jpg", label: "Site details" },
+        { src: "/projects/gallery/visimet-mobile.jpg", label: "On mobile" }
       ],
       demoUrl: "https://visimet.pages.dev",
       githubUrl: "",
@@ -74,11 +74,26 @@ export const profileData = {
       featured: true
     },
     {
+      id: "wicketline",
+      title: "Wicketline",
+      category: "Cricket scoring app",
+      shortDescription: "Live cricket scoring and tournament management for local organisers — ball-by-ball scoring, fixtures, points tables and a public live link.",
+      fullDescription: "Local cricket tournaments are usually scored on paper, so results and points tables are worked out by hand and nobody outside the ground can follow the match. Wicketline scores ball by ball from one phone, builds fixtures and points tables for six tournament formats, and shares a public live link anyone can open. It also ships as a free Android app, and scoring keeps working offline.",
+      techStack: ["React", "TypeScript", "Tailwind CSS", "Supabase", "Capacitor"],
+      image: "/projects/gallery/wicketline-1.png",
+      gallery: [
+        { src: "/projects/gallery/wicketline-1.png", label: "Live scoring" }
+      ],
+      demoUrl: "https://wicketline.vercel.app/",
+      githubUrl: "https://github.com/Aiman03-del/wicketline",
+      featured: true
+    },
+    {
       id: "freshhire",
       title: "FreshHire",
       category: "Job board",
       shortDescription: "A job board that only lists junior, intern and entry-level remote jobs, so freshers do not have to filter out senior roles themselves.",
-      fullDescription: "FreshHire pulls junior, intern and entry-level remote jobs from six job boards and refreshes the list every five minutes. It has search and filters for date, salary and tags, user accounts with saved jobs and email alerts, employer job posting with admin approval, and an Easy Apply flow where applicants send their CV through the site.",
+      fullDescription: "FreshHire pulls junior, intern and entry-level remote jobs from six job boards and refreshes the list every hour. It has search and filters for date, salary and tags, user accounts with saved jobs and email alerts, employer job posting with admin approval, and an Easy Apply flow where applicants send their CV through the site.",
       techStack: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
       image: "/projects/gallery/freshhire-1.jpg",
       gallery: [
@@ -222,7 +237,7 @@ export const profileData = {
         { src: "/projects/gallery/fourier-3.jpg", label: "Cleanup details" },
         { src: "/projects/gallery/fourier-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "https://fourier-1.vercel.app/",
+      demoUrl: "",
       githubUrl: "",
       featured: false
     },
@@ -239,7 +254,7 @@ export const profileData = {
         { src: "/projects/gallery/glowify-3.jpg", label: "Product page" },
         { src: "/projects/gallery/glowify-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "https://glowify-phi.vercel.app",
+      demoUrl: "",
       githubUrl: "https://github.com/Aiman03-del/Glowify",
       featured: false
     },
@@ -256,16 +271,16 @@ export const profileData = {
         { src: "/projects/gallery/l-or-sombre-3.jpg", label: "Journal" },
         { src: "/projects/gallery/l-or-sombre-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "https://l-or-sombre.vercel.app",
+      demoUrl: "",
       githubUrl: "https://github.com/Aiman03-del/L-OR-SOMBRE",
       featured: false
     },
     {
       id: "healers",
       title: "Healers",
-      category: "Music streaming app",
-      shortDescription: "A music streaming app with playlists, trending tracks and search.",
-      fullDescription: "Healers is a music streaming app with trending playlists, new releases, song and artist search, and a dark player-style interface.",
+      category: "Clinic website",
+      shortDescription: "A clinic and healthcare site with services, doctors and appointment booking.",
+      fullDescription: "Healers is a clinic and healthcare website with service pages, doctor profiles and appointment booking.",
       techStack: ["React", "TypeScript", "Tailwind CSS"],
       image: "/projects/gallery/healers-1.jpg",
       gallery: [
@@ -273,13 +288,13 @@ export const profileData = {
         { src: "/projects/gallery/healers-3.jpg", label: "More tracks" },
         { src: "/projects/gallery/healers-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "https://healers1.netlify.app",
+      demoUrl: "",
       githubUrl: "https://github.com/Aiman03-del/Healers",
       featured: false
     },
     {
       id: "noir-expresso",
-      title: "Noir Expresso",
+      title: "Noir Espresso",
       category: "Brand website",
       shortDescription: "A landing page for a coffee brand.",
       fullDescription: "A coffee brand landing page with a dark theme, product showcase and menu sections.",

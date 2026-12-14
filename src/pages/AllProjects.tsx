@@ -15,7 +15,7 @@ const WEB_APP_IDS = new Set([
   "freshhire",
   "cineorbit",
   "falcon-warriors",
-  "avihire",
+  "wicketline",
   "brainiacs",
   "resumly",
   "fourier",
@@ -67,7 +67,8 @@ function ProjectThumb({
 }
 
 export default function AllProjects() {
-  const projects = useProjects();
+  /* AviHire is internship work, shown separately on the home page. */
+  const projects = useProjects().filter((p) => p.id !== "avihire");
   const [filter, setFilter] = useState<FilterId>("all");
   const [view, setView] = useState<View>("grid");
   const reduce = useReducedMotion();
@@ -145,12 +146,12 @@ export default function AllProjects() {
 
   return (
     <div className="mx-auto w-full max-w-[1440px] px-3 sm:px-5">
-      <SEO title="Work" name="Aiman Uddin Siam" description="Selected work by Aiman Uddin Siam — 12 live projects including FreshHire, CineOrbit and Falcon Warriors, built with React, Next.js, TypeScript and Supabase." />
+      <SEO title="Work" name="Aiman Uddin Siam" description="Selected work by Aiman Uddin Siam — JR Sportswear, Wicketline, Falcon Warriors, FreshHire and more live projects built with React, Next.js, TypeScript and Supabase." />
       <section className="px-2 pt-28 pb-24 sm:px-4 sm:pt-36 sm:pb-32">
         {/* ---------- Header ---------- */}
         <motion.div {...rise(0)}>
           <p className="mono-label text-orange-dark">
-            — Selected work · {String(projects.length).padStart(2, "0")} projects, all live
+            — Selected work · {String(projects.length).padStart(2, "0")} projects
           </p>
           <h1 className="mt-3 text-[clamp(4.5rem,15vw,13rem)] leading-[0.9] font-bold tracking-[-0.04em]">
             Work
@@ -160,9 +161,9 @@ export default function AllProjects() {
           </h1>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
             <p className="max-w-xl text-lg leading-relaxed text-ink/80">
-              Live sites and web apps I have built — a job board, a movie
-              discovery site, dashboards and storefronts. Every one of them is
-              online; open any project to see it.
+              Sites and web apps I have built — a store, a cricket scoring
+              app, a job board, dashboards and more. Open any project to see
+              what it does.
             </p>
             <p className="mono-label hidden text-grey md:block">
               React · Next.js · TypeScript
@@ -297,6 +298,7 @@ export default function AllProjects() {
                         ))}
                       </div>
                       <div className="mt-auto flex flex-wrap items-center gap-5 pt-8">
+                        {p.demoUrl && (
                         <a
                           href={p.demoUrl}
                           target="_blank"
@@ -314,6 +316,7 @@ export default function AllProjects() {
                             <ArrowRight className="h-4 w-4" />
                           </span>
                         </a>
+                        )}
                         <Link
                           to={`/projects/${p.id}`}
                           className="inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4 hover:text-orange"
