@@ -118,26 +118,22 @@ const professionalWork: Work = {
   theme: "black",
 };
 
-/* Featured projects (four total): JR Sportswear and FreshHire are pinned
-   first, then the top projects by visitors (last 28 days) from Google Analytics
-   via /api/top-projects — the same data Visimet shows. The ranking can
-   change as traffic changes; FALLBACK_TOP is used until the ranking
-   loads or if analytics is not configured. */
+/* Professional Work projects live in their own section above and must
+   never appear in Selected Work. This is the single source list. */
+const PROFESSIONAL_SLUGS = new Set([
+  "avihire",
+  "mahi-bakery",
+  "jr-sportswear",
+  "falcon-warriors",
+]);
+
+/* Selected Work (four total): FreshHire is pinned first, then the top
+   projects by visitors (last 28 days) from Google Analytics via
+   /api/top-projects — the same data Visimet shows. Professional Work
+   slugs are always excluded, even if the ranking would include them.
+   The ranking can change as traffic changes; FALLBACK_TOP is used until
+   the ranking loads or if analytics is not configured. */
 const pinnedWork: Work[] = [
-  {
-    slug: "jr-sportswear",
-    title: "JR Sportswear",
-    category: "E-commerce store",
-    subtitle: "A full jersey shop with cart, orders and an admin panel",
-    description:
-      "A jersey shop needs more than a catalogue: customers pick a size or design their own jersey, pay cash on delivery or by bKash, and track the order, while the owner manages products and orders from an admin panel. JR Sportswear does all of that in one store, with separate admin, staff and customer accounts.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    stat: "3",
-    statCaption: "roles in one store: admin, staff and customer accounts",
-    image: "/projects/gallery/jr-sportswear-1.jpg",
-    demoUrl: "https://jr-sportswear.vercel.app/",
-    theme: "black",
-  },
   {
     slug: "freshhire",
     title: "FreshHire",
@@ -269,19 +265,21 @@ const candidateWork: Record<string, Work> = {
   },
 };
 
-const FALLBACK_TOP = ["visimet", "wicketline", "falcon-warriors", "wavvy"];
+const FALLBACK_TOP = ["visimet", "wicketline", "wavvy", "cineorbit"];
 
 function buildFeatured(topSlugs: string[]): Work[] {
-  const seen = new Set(pinnedWork.map((p) => p.slug));
+  const pinned = pinnedWork.filter((p) => !PROFESSIONAL_SLUGS.has(p.slug));
+  const seen = new Set(pinned.map((p) => p.slug));
   const picked: Work[] = [];
   for (const slug of [...topSlugs, ...FALLBACK_TOP]) {
-    if (picked.length >= 2) break;
+    if (pinned.length + picked.length >= 4) break;
+    if (PROFESSIONAL_SLUGS.has(slug)) continue;
     const item = candidateWork[slug];
     if (!item || seen.has(slug)) continue;
     seen.add(slug);
     picked.push(item);
   }
-  return [...pinnedWork, ...picked];
+  return [...pinned, ...picked];
 }
 
 const services = [
