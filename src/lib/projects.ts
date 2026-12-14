@@ -37,18 +37,19 @@ const SLUG_ALIASES: Record<string, string> = {
 };
 
 
-/* Agreed presentation order (2026-12-14), applied code-side so the live
+/* Agreed presentation order (2026-12-14 night: JR Sportswear,
+   FreshHire, Visimet first), applied code-side so the live
    Neon DB does not need to change for the preview. AviHire is professional
    / internship work shown separately on the home page, so it sits after the
    personal projects here and is filtered out of the personal grid. */
 const ORDER = [
   "jr-sportswear",
+  "freshhire",
+  "visimet",
   "wicketline",
   "falcon-warriors",
-  "freshhire",
   "wavvy",
   "cineorbit",
-  "visimet",
   "brainiacs",
   "resumly",
   "aimanos-pro",
@@ -59,7 +60,7 @@ const ORDER = [
   "healers",
   "noir-expresso",
 ];
-const SELECTED = new Set(ORDER.slice(0, 5));
+const SELECTED = new Set(ORDER.slice(0, 6));
 /* Live links verified 2026-12-14; these override any stale DB value. */
 const DEMO_OVERRIDES: Record<string, string> = {
   freshhire: "https://freshhirehub.vercel.app/",
