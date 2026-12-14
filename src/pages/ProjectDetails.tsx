@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import Reviews from "../components/Reviews";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { cmsData } from "../data/cms";
@@ -287,6 +288,8 @@ export default function ProjectDetails() {
             </div>
           </div>
         )}
+
+        <Reviews projectSlug={project.slug} />
 
         {/* ---------- Next project ---------- */}
         <motion.div {...rise(0)}>
