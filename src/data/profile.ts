@@ -237,7 +237,7 @@ export const profileData = {
         { src: "/projects/gallery/fourier-3.jpg", label: "Cleanup details" },
         { src: "/projects/gallery/fourier-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "",
+      demoUrl: "https://fourier-1.vercel.app/",
       githubUrl: "",
       featured: false
     },
@@ -254,7 +254,7 @@ export const profileData = {
         { src: "/projects/gallery/glowify-3.jpg", label: "Product page" },
         { src: "/projects/gallery/glowify-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "",
+      demoUrl: "https://glowify-phi.vercel.app/",
       githubUrl: "https://github.com/Aiman03-del/Glowify",
       featured: false
     },
@@ -271,7 +271,7 @@ export const profileData = {
         { src: "/projects/gallery/l-or-sombre-3.jpg", label: "Journal" },
         { src: "/projects/gallery/l-or-sombre-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "",
+      demoUrl: "https://l-or-sombre.vercel.app/",
       githubUrl: "https://github.com/Aiman03-del/L-OR-SOMBRE",
       featured: false
     },
@@ -288,7 +288,7 @@ export const profileData = {
         { src: "/projects/gallery/healers-3.jpg", label: "More tracks" },
         { src: "/projects/gallery/healers-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "",
+      demoUrl: "https://healers1.netlify.app/",
       githubUrl: "https://github.com/Aiman03-del/Healers",
       featured: false
     },
