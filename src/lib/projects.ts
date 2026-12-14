@@ -36,6 +36,48 @@ const SLUG_ALIASES: Record<string, string> = {
   noir: "noir-expresso",
 };
 
+
+/* Agreed presentation order (2026-12-14), applied code-side so the live
+   Neon DB does not need to change for the preview. AviHire is professional
+   / internship work shown separately on the home page, so it sits after the
+   personal projects here and is filtered out of the personal grid. */
+const ORDER = [
+  "jr-sportswear",
+  "wicketline",
+  "falcon-warriors",
+  "freshhire",
+  "wavvy",
+  "cineorbit",
+  "visimet",
+  "brainiacs",
+  "resumly",
+  "aimanos-pro",
+  "avihire",
+  "fourier",
+  "glowify",
+  "l-or-sombre",
+  "healers",
+  "noir-expresso",
+];
+const SELECTED = new Set(ORDER.slice(0, 5));
+/* Live links verified 2026-12-14; these override any stale DB value. */
+const DEMO_OVERRIDES: Record<string, string> = {
+  freshhire: "https://freshhirehub.vercel.app/",
+  cineorbit: "https://cineorbit1.vercel.app/",
+  wavvy: "https://wavvyplay.vercel.app/",
+  wicketline: "https://wicketline.vercel.app/",
+  avihire: "https://avihire.co",
+  /* Live check 2026-12-14: these return 404 / a coming-soon page, so no
+     "View live site" button is shown for them until they are redeployed. */
+  fourier: "",
+  glowify: "",
+  "l-or-sombre": "",
+  healers: "",
+};
+const TITLE_OVERRIDES: Record<string, string> = {
+  "noir-expresso": "Noir Espresso",
+};
+
 const abs = (u?: string) =>
   !u ? "" : u.startsWith("http") ? u : `${SSR_ORIGIN}${u.startsWith("/") ? "" : "/"}${u}`;
 
@@ -49,32 +91,35 @@ function merge(db: DbProject[]): PortfolioProject[] {
     const base = byId.get(id);
     if (base) used.add(base.id);
     const gallery =
-      row.gallery && row.gallery.length
-        ? row.gallery.map((src, i) => ({
-            src: abs(src),
-            label: base?.gallery?.[i]?.label ?? row.title,
-          }))
-        : (base?.gallery ?? []);
+      base?.gallery && base.gallery.length
+        ? base.gallery
+        : row.gallery && row.gallery.length
+          ? row.gallery.map((src) => ({ src: abs(src), label: row.title }))
+          : [];
     return {
       id,
-      title: row.title || base?.title || row.slug,
+      title: TITLE_OVERRIDES[id] || row.title || base?.title || row.slug,
       category: base?.category ?? "Web app",
-      shortDescription: row.description || base?.shortDescription || "",
+      shortDescription: base?.shortDescription || row.description || "",
       fullDescription: base?.fullDescription || row.description || "",
       techStack:
         row.tags && row.tags.length ? row.tags : (base?.techStack ?? []),
-      image: abs(row.image) || base?.image || gallery[0]?.src || "",
+      image: base?.image || abs(row.image) || gallery[0]?.src || "",
       gallery,
-      demoUrl: row.demo_url || base?.demoUrl || "",
+      demoUrl: id in DEMO_OVERRIDES ? DEMO_OVERRIDES[id] : row.demo_url || base?.demoUrl || "",
       githubUrl: base?.githubUrl ?? "",
-      featured: Boolean(row.featured),
+      featured: SELECTED.has(id),
     } satisfies PortfolioProject;
   });
 
   /* Keep any static project the database does not have yet, at the end,
      so nothing Siam already shows disappears. */
   for (const p of statics) if (!used.has(p.id)) merged.push(p);
-  return merged;
+  const rank = (id: string) => {
+    const i = ORDER.indexOf(id);
+    return i === -1 ? ORDER.length : i;
+  };
+  return merged.sort((a, b) => rank(a.id) - rank(b.id));
 }
 
 let cache: PortfolioProject[] | null = null;
@@ -91,15 +136,25 @@ function load(): Promise<PortfolioProject[]> {
         cache = merge(rows);
         return cache;
       })
-      .catch(() => profileData.projects);
+      .catch(() => FALLBACK);
   }
   return inflight;
 }
 
 /** Projects from the Neon DB feed; static list until it arrives / on failure. */
+const FALLBACK = [...profileData.projects]
+  .map((p) => ({ ...p, featured: SELECTED.has(p.id) }))
+  .sort((a, b) => {
+    const rank = (id: string) => {
+      const i = ORDER.indexOf(id);
+      return i === -1 ? ORDER.length : i;
+    };
+    return rank(a.id) - rank(b.id);
+  });
+
 export function useProjects(): PortfolioProject[] {
   const [projects, setProjects] = useState<PortfolioProject[]>(
-    cache ?? profileData.projects,
+    cache ?? FALLBACK,
   );
   useEffect(() => {
     let live = true;

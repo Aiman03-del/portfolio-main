@@ -78,12 +78,13 @@ function ThemeDots() {
   );
 }
 
+/* Counts across the 11 projects shown on this page (AviHire + selected + more). */
 const stack = [
-  { name: "Next.js", count: 6, Icon: SiNextdotjs },
-  { name: "React", count: 6, Icon: SiReact },
-  { name: "TypeScript", count: 6, Icon: SiTypescript },
-  { name: "Tailwind CSS", count: 6, Icon: SiTailwindcss },
-  { name: "Supabase", count: 2, Icon: SiSupabase },
+  { name: "Next.js", count: 9, Icon: SiNextdotjs },
+  { name: "React", count: 10, Icon: SiReact },
+  { name: "TypeScript", count: 10, Icon: SiTypescript },
+  { name: "Tailwind CSS", count: 10, Icon: SiTailwindcss },
+  { name: "Supabase", count: 5, Icon: SiSupabase },
 ];
 
 type Work = {
@@ -100,6 +101,23 @@ type Work = {
   theme: "white" | "black" | "beige";
 };
 
+/* Professional / internship work, shown separately above personal projects. */
+const professionalWork: Work = {
+  slug: "avihire",
+  title: "AviHire",
+  category: "Growthly IT internship",
+  subtitle: "Aviation jobs in the US — team project (4 developers)",
+  description:
+    "A recruitment platform for aviation professionals in the US, built with a 4-person team during my paid internship at Growthly IT. My contribution was the job board and the employer dashboard used to track applicants.",
+  tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  stat: "4",
+  statCaption: "developers on the team at Growthly IT",
+  image: "/projects/gallery/avihire-1.jpg",
+  demoUrl: "https://avihire.co",
+  theme: "black",
+};
+
+/* Personal projects, in the order agreed 2026-12-14. */
 const work: Work[] = [
   {
     slug: "jr-sportswear",
@@ -107,7 +125,7 @@ const work: Work[] = [
     category: "E-commerce store",
     subtitle: "A full jersey shop with cart, orders and an admin panel",
     description:
-      "An online jersey store with club, national team and retro collections, a custom jersey builder, cart and wishlist, cash-on-delivery and bKash checkout, order tracking, and admin and staff panels for products, orders and customers.",
+      "A jersey shop needs more than a catalogue: customers pick a size or design their own jersey, pay cash on delivery or by bKash, and track the order, while the owner manages products and orders from an admin panel. JR Sportswear does all of that in one store, with separate admin, staff and customer accounts.",
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
     stat: "3",
     statCaption: "roles in one store: admin, staff and customer accounts",
@@ -116,32 +134,18 @@ const work: Work[] = [
     theme: "black",
   },
   {
-    slug: "freshhire",
-    title: "FreshHire",
-    category: "Job board",
-    subtitle: "Fresher-only remote jobs, worldwide",
+    slug: "wicketline",
+    title: "Wicketline",
+    category: "Cricket scoring app",
+    subtitle: "Live scoring and tournaments for local cricket",
     description:
-      "A job board that only lists junior, intern and entry-level remote jobs, so freshers do not have to filter out senior roles themselves. Accounts, saved jobs, email alerts and an Easy Apply flow are built in.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    stat: "35+",
-    statCaption: "live fresher jobs, refreshed every 5 minutes",
-    image: "/projects/gallery/freshhire-1.jpg",
-    demoUrl: "https://freshhirehub.vercel.app/",
-    theme: "white",
-  },
-  {
-    slug: "cineorbit",
-    title: "CineOrbit",
-    category: "Movie discovery",
-    subtitle: "Movies, anime and dramas in one place",
-    description:
-      "A site for finding movies, anime and dramas, with posters, trailers and links to the official platforms where they stream. Live TMDB data, search, filters and a watchlist.",
-    tags: ["Next.js", "TypeScript", "TMDB API", "Tailwind CSS"],
-    stat: "25+",
-    statCaption: "curated titles, plus live TMDB data",
-    image: "/projects/gallery/cineorbit-1.jpg",
-    demoUrl: "https://cineorbit1.vercel.app/",
-    theme: "black",
+      "Local tournaments are scored on paper, so points tables are worked out by hand and nobody outside the ground can follow the match. Wicketline scores ball by ball from one phone, builds fixtures and points tables, and shares a public live link. Scoring keeps working offline, and it also ships as a free Android app.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Supabase"],
+    stat: "6",
+    statCaption: "tournament formats, plus a free Android app",
+    image: "/projects/gallery/wicketline-1.png",
+    demoUrl: "https://wicketline.vercel.app/",
+    theme: "beige",
   },
   {
     slug: "falcon-warriors",
@@ -149,13 +153,27 @@ const work: Work[] = [
     category: "Tournament platform",
     subtitle: "eFootball tournaments for a gaming community",
     description:
-      "A tournament site for an eFootball community, with user accounts, fixtures, results, points tables and player profiles with stats, backed by a Supabase database.",
+      "An eFootball club in Chattogram needed one place for its members, fixtures, results and rankings instead of scattered chat messages. Falcon Warriors gives the club player profiles with stats, tournament brackets, points tables and a leaderboard, backed by a Supabase database.",
     tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    stat: "4",
-    statCaption: "core tools: brackets, fixtures, points table, player profiles",
+    stat: "46+",
+    statCaption: "members and 274+ matches on the live club site",
     image: "/projects/gallery/falcon-warriors-1.jpg",
     demoUrl: "https://falcon-warriors.vercel.app/",
-    theme: "beige",
+    theme: "white",
+  },
+  {
+    slug: "freshhire",
+    title: "FreshHire",
+    category: "Job board",
+    subtitle: "Fresher-only remote jobs, worldwide",
+    description:
+      "Freshers waste hours filtering senior roles out of job boards. FreshHire only lists junior, intern and entry-level remote jobs, pulled from six job boards and refreshed every hour, with accounts, saved jobs, email alerts and an Easy Apply flow.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    stat: "30+",
+    statCaption: "live fresher jobs, refreshed hourly",
+    image: "/projects/gallery/freshhire-1.jpg",
+    demoUrl: "https://freshhirehub.vercel.app/",
+    theme: "black",
   },
   {
     slug: "wavvy",
@@ -163,71 +181,60 @@ const work: Work[] = [
     category: "Music streaming app",
     subtitle: "Trending tracks, playlists and synced lyrics",
     description:
-      "A music streaming app with a custom backend and admin panel. Search songs by name and artist with the Ask Wavvy AI finder, build playlists, follow artists and resume playback where you left off.",
+      "A music streaming app with its own backend and admin panel. Search songs by name and artist with the Ask Wavvy finder, build playlists, follow artists, read lyrics that light up as they are sung, and resume playback where you left off.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP"],
-    stat: "17+",
-    statCaption: "trending tracks, plus an AI song finder",
+    stat: "3",
+    statCaption: "ways in: trending, artists and mood collections",
     image: "/projects/gallery/wavvy-1.jpg",
-    demoUrl: "https://wavvyapp.vercel.app/",
-    theme: "white",
+    demoUrl: "https://wavvyplay.vercel.app/",
+    theme: "beige",
+  },
+];
+
+/* Secondary personal projects: shown smaller, below the selected five. */
+const moreWork = [
+  {
+    slug: "cineorbit",
+    title: "CineOrbit",
+    category: "Movie discovery",
+    text: "Movies, anime and dramas with live TMDB data, trailers and links to official streaming platforms.",
+    image: "/projects/gallery/cineorbit-1.jpg",
+    demoUrl: "https://cineorbit1.vercel.app/",
   },
   {
-    slug: "aimanos-pro",
-    title: "AimanOS Pro",
-    category: "Desktop-style portfolio",
-    subtitle: "A whole desktop operating system in the browser",
-    description:
-      "A macOS-style desktop portfolio with draggable windows, a dock, Notes, Terminal, Safari and Chrome — everything opens inside AimanOS, even on mobile in landscape.",
-    tags: ["JavaScript", "HTML", "CSS"],
-    stat: "OS",
-    statCaption: "desktop, windows and apps inside one web page",
-    image: "/projects/gallery/aimanos-1.jpg",
-    demoUrl: "https://aimanos-pro.vercel.app/",
-    theme: "black",
-  },
-  {
-    slug: "avihire",
-    title: "AviHire",
-    category: "Recruitment platform",
-    subtitle: "Aviation jobs in the US — team project (4 developers)",
-    description:
-      "A recruitment platform for aviation professionals in the US, built with a 4-person team during my internship at Growthly IT. My part was the job board and the employer dashboard used to track applicants.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    stat: "4",
-    statCaption: "developers on the team at Growthly IT",
-    image: "/projects/gallery/avihire-1.jpg",
-    demoUrl: "https://avihire.co",
-    theme: "black",
+    slug: "visimet",
+    title: "Visimet",
+    category: "Analytics dashboard",
+    text: "Sign in with Google and see your own GA4 sites, users and page views in one clean view.",
+    image: "/projects/gallery/visimet-1.jpg",
+    demoUrl: "https://visimet.pages.dev",
   },
   {
     slug: "brainiacs",
     title: "Brainiacs",
     category: "Team workspace",
-    subtitle: "Boards, tasks and chat for small teams",
-    description:
-      "A team workspace where each board has its own Kanban view and a channel for team conversation, plus an activity feed, workspace search and a leaderboard.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    stat: "3",
-    statCaption: "in one place: boards, Kanban tasks, group chat",
+    text: "Boards, Kanban tasks and group chat for small teams, in one place.",
     image: "/projects/gallery/brainiacs-1.jpg",
     demoUrl: "https://brainiacs-next.vercel.app",
-    theme: "beige",
   },
   {
     slug: "resumly",
     title: "Resumly",
     category: "Resume builder",
-    subtitle: "Build a resume with a live preview",
-    description:
-      "A resume builder with a split view: template list on the left, live preview on the right, and a colour palette on top that recolours the whole resume.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-    stat: "1",
-    statCaption: "click to recolour the whole resume",
+    text: "Build a resume with templates, a live preview and PDF export.",
     image: "/projects/gallery/resumly-1.jpg",
     demoUrl: "https://myresumly.vercel.app/",
-    theme: "white",
+  },
+  {
+    slug: "aimanos-pro",
+    title: "AimanOS Pro",
+    category: "Desktop-style portfolio",
+    text: "A whole desktop operating system in the browser — windows, dock and apps.",
+    image: "/projects/gallery/aimanos-1.jpg",
+    demoUrl: "https://aimanos-pro.vercel.app/",
   },
 ];
+
 
 const services = [
   {
@@ -967,6 +974,66 @@ export default function Home() {
         </div>
       </section>
 
+
+      {/* ---------- PROFESSIONAL EXPERIENCE ---------- */}
+      <section id="experience" className="scroll-mt-6 px-2 pt-24 sm:px-4 sm:pt-32">
+        <p data-reveal className="mono-label text-orange-dark">— Professional experience</p>
+        <h2 data-reveal className="mt-3 text-5xl font-bold tracking-[-0.04em] sm:text-6xl lg:text-[64px]">
+          Internship work
+        </h2>
+        <p data-reveal className="mt-4 max-w-xl leading-relaxed text-ink/80">
+          Paid internship at Growthly IT (Aug 2025 – Jan 2026), working in a
+          4-person team. This is team work, kept separate from my personal
+          projects below.
+        </p>
+        <article className="relative mt-10 grid overflow-hidden rounded-3xl border border-ink bg-ink p-2 text-white lg:grid-cols-[42%_58%]">
+          <div className="flex flex-col px-5 py-7 sm:px-8 sm:py-9 lg:pr-10">
+            <div className="flex items-center justify-between font-mono text-xs">
+              <span className="text-white/60">Growthly IT · Remote</span>
+              <span className="text-white/60">{professionalWork.category}</span>
+            </div>
+            <h3 className="mt-12 text-5xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-6xl">
+              {professionalWork.title}
+            </h3>
+            <p className="mt-3 font-mono text-[13px] text-white/60">{professionalWork.subtitle}</p>
+            <p className="mt-5 max-w-md leading-relaxed text-white/85">{professionalWork.description}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {professionalWork.tags.map((t) => (
+                <span key={t} className="rounded-full border border-white/25 px-3.5 py-1.5 text-[13px]">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="mt-12 flex flex-wrap items-end justify-between gap-5 border-t border-white/15 pt-6 lg:mt-auto">
+              <div>
+                <p className="text-5xl leading-none font-bold tracking-[-0.03em] text-orange">
+                  {professionalWork.stat}
+                </p>
+                <p className="mt-2 max-w-[220px] font-mono text-xs leading-relaxed text-white/60">
+                  {professionalWork.statCaption}
+                </p>
+              </div>
+              <PillButton href={professionalWork.demoUrl} variant="white" external>
+                View live site
+              </PillButton>
+            </div>
+          </div>
+          <Link
+            to={`/projects/${professionalWork.slug}`}
+            aria-label={`${professionalWork.title} case study`}
+            data-cursor-label="View project"
+            className="group relative block self-center overflow-hidden rounded-[18px]"
+          >
+            <img
+              src={professionalWork.image}
+              alt={`${professionalWork.title} screenshot`}
+              loading="eager"
+              className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </Link>
+        </article>
+      </section>
+
       {/* ---------- SELECTED WORK ---------- */}
       <section id="work" className="scroll-mt-6 px-2 pt-24 sm:px-4 sm:pt-32">
         <h2 data-reveal className="text-5xl font-bold tracking-[-0.04em] sm:text-6xl lg:text-[64px]">
@@ -1068,6 +1135,38 @@ export default function Home() {
           })}
         </div>
 
+
+        {/* Secondary projects */}
+        <h3 data-reveal className="mt-16 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
+          More projects
+        </h3>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {moreWork.map((p) => (
+            <article key={p.slug} className="overflow-hidden rounded-3xl border border-line bg-white">
+              <Link to={`/projects/${p.slug}`} aria-label={`${p.title} case study`} className="block">
+                <img
+                  src={p.image}
+                  alt={`${p.title} screenshot`}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full object-cover object-top"
+                />
+              </Link>
+              <div className="px-5 py-5">
+                <p className="font-mono text-xs text-grey">{p.category}</p>
+                <h4 className="mt-2 text-2xl font-bold tracking-[-0.03em]">{p.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-ink/75">{p.text}</p>
+                <a
+                  href={p.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4 hover:text-orange"
+                >
+                  View live site <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
         <div data-reveal className="mt-10 flex justify-center">
           <Link
             to="/projects"
