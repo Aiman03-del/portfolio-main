@@ -117,9 +117,12 @@ const professionalWork: Work = {
   theme: "black",
 };
 
-/* Personal projects, in the order agreed 2026-12-14 night: JR Sportswear,
-   FreshHire, Visimet, then the latest/top projects. */
-const work: Work[] = [
+/* Featured projects: JR Sportswear and FreshHire are pinned first, then
+   the top four projects by visitors (last 28 days) from Google Analytics
+   via /api/top-projects — the same data Visimet shows. The ranking can
+   change as traffic changes; FALLBACK_TOP is used until the ranking
+   loads or if analytics is not configured. */
+const pinnedWork: Work[] = [
   {
     slug: "jr-sportswear",
     title: "JR Sportswear",
@@ -148,7 +151,10 @@ const work: Work[] = [
     demoUrl: "https://freshhirehub.vercel.app/",
     theme: "white",
   },
-  {
+];
+
+const candidateWork: Record<string, Work> = {
+  "visimet": {
     slug: "visimet",
     title: "Visimet",
     category: "Analytics dashboard",
@@ -162,7 +168,7 @@ const work: Work[] = [
     demoUrl: "https://visimet.pages.dev",
     theme: "beige",
   },
-  {
+  "wicketline": {
     slug: "wicketline",
     title: "Wicketline",
     category: "Cricket scoring app",
@@ -176,7 +182,7 @@ const work: Work[] = [
     demoUrl: "https://wicketline.vercel.app/",
     theme: "black",
   },
-  {
+  "falcon-warriors": {
     slug: "falcon-warriors",
     title: "Falcon Warriors",
     category: "Tournament platform",
@@ -190,7 +196,7 @@ const work: Work[] = [
     demoUrl: "https://falcon-warriors.vercel.app/",
     theme: "white",
   },
-  {
+  "wavvy": {
     slug: "wavvy",
     title: "Wavvy",
     category: "Music streaming app",
@@ -204,7 +210,78 @@ const work: Work[] = [
     demoUrl: "https://wavvyplay.vercel.app/",
     theme: "beige",
   },
-];
+  "cineorbit": {
+    slug: "cineorbit",
+    title: "CineOrbit",
+    category: "Movie discovery",
+    subtitle: "Movies, anime and dramas with live TMDB data",
+    description:
+      "Finding what to watch usually means jumping between sites. CineOrbit brings trending movies, anime and dramas together with search, trailers, ratings and links to official streaming platforms, all fed by live TMDB data.",
+    tags: ["Next.js", "TypeScript", "TMDB API", "Tailwind CSS"],
+    stat: "3",
+    statCaption: "catalogues in one place: movies, anime and dramas",
+    image: "/projects/gallery/cineorbit-1.jpg",
+    demoUrl: "https://cineorbit1.vercel.app/",
+    theme: "white",
+  },
+  "brainiacs": {
+    slug: "brainiacs",
+    title: "Brainiacs",
+    category: "Team workspace",
+    subtitle: "Boards, Kanban tasks and group chat for small teams",
+    description:
+      "Small teams scatter their work across chat threads and spreadsheets. Brainiacs keeps boards, Kanban tasks, members and group chat in one workspace, with realtime updates so everyone sees the same board at the same time.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    stat: "3",
+    statCaption: "tools in one workspace: boards, tasks and chat",
+    image: "/projects/gallery/brainiacs-1.jpg",
+    demoUrl: "https://brainiacs-next.vercel.app/",
+    theme: "beige",
+  },
+  "resumly": {
+    slug: "resumly",
+    title: "Resumly",
+    category: "Resume builder",
+    subtitle: "Templates, live preview, ATS checker and PDF export",
+    description:
+      "Resumly helps job seekers build a resume step by step: pick a template, fill in your details with a live preview, check the ATS score with a free checker, then download a clean PDF.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    stat: "10",
+    statCaption: "resume templates, plus a free ATS checker",
+    image: "/projects/gallery/resumly-1.jpg",
+    demoUrl: "https://myresumly.vercel.app/",
+    theme: "white",
+  },
+  "aimanos-pro": {
+    slug: "aimanos-pro",
+    title: "AimanOS Pro",
+    category: "Desktop-style portfolio",
+    subtitle: "A whole desktop operating system in the browser",
+    description:
+      "AimanOS Pro turns a portfolio into a desktop: windows, a dock, notes, a terminal and app replicas, all opening inside the page. It is a playful way to explore my work without leaving the browser.",
+    tags: ["React", "TypeScript", "Tailwind CSS"],
+    stat: "1",
+    statCaption: "desktop, running entirely in the browser",
+    image: "/projects/gallery/aimanos-1.jpg",
+    demoUrl: "https://aimanos-pro.vercel.app/",
+    theme: "beige",
+  },
+};
+
+const FALLBACK_TOP = ["visimet", "wicketline", "falcon-warriors", "wavvy"];
+
+function buildFeatured(topSlugs: string[]): Work[] {
+  const seen = new Set(pinnedWork.map((p) => p.slug));
+  const picked: Work[] = [];
+  for (const slug of [...topSlugs, ...FALLBACK_TOP]) {
+    if (picked.length >= 4) break;
+    const item = candidateWork[slug];
+    if (!item || seen.has(slug)) continue;
+    seen.add(slug);
+    picked.push(item);
+  }
+  return [...pinnedWork, ...picked];
+}
 
 const services = [
   {
@@ -294,6 +371,19 @@ const faqs = [
 ];
 
 export default function Home() {
+  const [work, setWork] = useState<Work[]>(() => buildFeatured(FALLBACK_TOP));
+  useEffect(() => {
+    let live = true;
+    fetch("/api/top-projects")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (live && Array.isArray(d?.top)) setWork(buildFeatured(d.top));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   const [openFaq, setOpenFaq] = useState(0);
   const [activeService, setActiveService] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
