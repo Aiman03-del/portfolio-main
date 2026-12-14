@@ -117,7 +117,8 @@ const professionalWork: Work = {
   theme: "black",
 };
 
-/* Personal projects, in the order agreed 2026-12-14. */
+/* Personal projects, in the order agreed 2026-12-14 night: JR Sportswear,
+   FreshHire, Visimet, then the latest/top projects. */
 const work: Work[] = [
   {
     slug: "jr-sportswear",
@@ -134,6 +135,34 @@ const work: Work[] = [
     theme: "black",
   },
   {
+    slug: "freshhire",
+    title: "FreshHire",
+    category: "Job board",
+    subtitle: "Fresher-only remote jobs, worldwide",
+    description:
+      "Freshers waste hours filtering senior roles out of job boards. FreshHire only lists junior, intern and entry-level remote jobs, pulled from six job boards and refreshed every hour, with accounts, saved jobs, email alerts and an Easy Apply flow.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
+    stat: "30+",
+    statCaption: "live fresher jobs, refreshed hourly",
+    image: "/projects/gallery/freshhire-1.jpg",
+    demoUrl: "https://freshhirehub.vercel.app/",
+    theme: "white",
+  },
+  {
+    slug: "visimet",
+    title: "Visimet",
+    category: "Analytics dashboard",
+    subtitle: "Your GA4 sites, users and page views in one clean view",
+    description:
+      "Google Analytics is powerful but slow to read. Visimet lets you sign in with Google and see only your own GA4 data in one place: top sites ranked by users, realtime visitors, page views, locations, devices and browsers, with dark mode and shareable snapshot links.",
+    tags: ["Next.js", "Google Analytics API", "OAuth", "Cloudflare"],
+    stat: "30s",
+    statCaption: "auto-refresh, with realtime visitors as they arrive",
+    image: "/projects/gallery/visimet-1.jpg",
+    demoUrl: "https://visimet.pages.dev",
+    theme: "beige",
+  },
+  {
     slug: "wicketline",
     title: "Wicketline",
     category: "Cricket scoring app",
@@ -145,7 +174,7 @@ const work: Work[] = [
     statCaption: "tournament formats, plus a free Android app",
     image: "/projects/gallery/wicketline-1.png",
     demoUrl: "https://wicketline.vercel.app/",
-    theme: "beige",
+    theme: "black",
   },
   {
     slug: "falcon-warriors",
@@ -162,20 +191,6 @@ const work: Work[] = [
     theme: "white",
   },
   {
-    slug: "freshhire",
-    title: "FreshHire",
-    category: "Job board",
-    subtitle: "Fresher-only remote jobs, worldwide",
-    description:
-      "Freshers waste hours filtering senior roles out of job boards. FreshHire only lists junior, intern and entry-level remote jobs, pulled from six job boards and refreshed every hour, with accounts, saved jobs, email alerts and an Easy Apply flow.",
-    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    stat: "30+",
-    statCaption: "live fresher jobs, refreshed hourly",
-    image: "/projects/gallery/freshhire-1.jpg",
-    demoUrl: "https://freshhirehub.vercel.app/",
-    theme: "black",
-  },
-  {
     slug: "wavvy",
     title: "Wavvy",
     category: "Music streaming app",
@@ -190,51 +205,6 @@ const work: Work[] = [
     theme: "beige",
   },
 ];
-
-/* Secondary personal projects: shown smaller, below the selected five. */
-const moreWork = [
-  {
-    slug: "cineorbit",
-    title: "CineOrbit",
-    category: "Movie discovery",
-    text: "Movies, anime and dramas with live TMDB data, trailers and links to official streaming platforms.",
-    image: "/projects/gallery/cineorbit-1.jpg",
-    demoUrl: "https://cineorbit1.vercel.app/",
-  },
-  {
-    slug: "visimet",
-    title: "Visimet",
-    category: "Analytics dashboard",
-    text: "Sign in with Google and see your own GA4 sites, users and page views in one clean view.",
-    image: "/projects/gallery/visimet-1.jpg",
-    demoUrl: "https://visimet.pages.dev",
-  },
-  {
-    slug: "brainiacs",
-    title: "Brainiacs",
-    category: "Team workspace",
-    text: "Boards, Kanban tasks and group chat for small teams, in one place.",
-    image: "/projects/gallery/brainiacs-1.jpg",
-    demoUrl: "https://brainiacs-next.vercel.app",
-  },
-  {
-    slug: "resumly",
-    title: "Resumly",
-    category: "Resume builder",
-    text: "Build a resume with templates, a live preview and PDF export.",
-    image: "/projects/gallery/resumly-1.jpg",
-    demoUrl: "https://myresumly.vercel.app/",
-  },
-  {
-    slug: "aimanos-pro",
-    title: "AimanOS Pro",
-    category: "Desktop-style portfolio",
-    text: "A whole desktop operating system in the browser — windows, dock and apps.",
-    image: "/projects/gallery/aimanos-1.jpg",
-    demoUrl: "https://aimanos-pro.vercel.app/",
-  },
-];
-
 
 const services = [
   {
@@ -1136,38 +1106,7 @@ export default function Home() {
         </div>
 
 
-        {/* Secondary projects */}
-        <h3 data-reveal className="mt-16 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-          More projects
-        </h3>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {moreWork.map((p) => (
-            <article key={p.slug} className="overflow-hidden rounded-3xl border border-line bg-white">
-              <Link to={`/projects/${p.slug}`} aria-label={`${p.title} case study`} className="block">
-                <img
-                  src={p.image}
-                  alt={`${p.title} screenshot`}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
-              </Link>
-              <div className="px-5 py-5">
-                <p className="font-mono text-xs text-grey">{p.category}</p>
-                <h4 className="mt-2 text-2xl font-bold tracking-[-0.03em]">{p.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-ink/75">{p.text}</p>
-                <a
-                  href={p.demoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4 hover:text-orange"
-                >
-                  View live site <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div data-reveal className="mt-10 flex justify-center">
+        <div data-reveal className="mt-12 flex justify-center">
           <Link
             to="/projects"
             className="inline-flex items-center gap-2 text-base font-medium underline underline-offset-4 hover:text-orange"
