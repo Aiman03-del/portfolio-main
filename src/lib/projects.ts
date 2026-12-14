@@ -68,12 +68,10 @@ const DEMO_OVERRIDES: Record<string, string> = {
   wavvy: "https://wavvyplay.vercel.app/",
   wicketline: "https://wicketline.vercel.app/",
   avihire: "https://avihire.co",
-  /* Live check 2026-12-14: these return 404 / a coming-soon page, so no
-     "View live site" button is shown for them until they are redeployed. */
-  fourier: "",
-  glowify: "",
-  "l-or-sombre": "",
-  healers: "",
+  fourier: "https://fourier-1.vercel.app/",
+  glowify: "https://glowify-phi.vercel.app/",
+  "l-or-sombre": "https://l-or-sombre.vercel.app/",
+  healers: "https://healers1.netlify.app/",
 };
 const TITLE_OVERRIDES: Record<string, string> = {
   "noir-expresso": "Noir Espresso",
