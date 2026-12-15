@@ -1065,6 +1065,10 @@ export default function Home() {
                 </span>
               ))}
             </div>
+            <p className="mt-5 max-w-md font-mono text-xs leading-relaxed text-white/60">
+              Private project — the source code belongs to the company, so it
+              can't be shared. Message me if you'd like a walkthrough.
+            </p>
             <a
               href="/internship-certificate.pdf"
               target="_blank"
@@ -1139,6 +1143,10 @@ export default function Home() {
                 </span>
               ))}
             </div>
+            <p className="mt-5 max-w-md font-mono text-xs leading-relaxed text-grey">
+              Private project — this was paid client work, so the source code
+              can't be shared. Message me if you'd like a walkthrough or access.
+            </p>
             <div className="mt-12 flex flex-wrap items-end justify-between gap-5 border-t border-ink/10 pt-6 lg:mt-auto">
               <div>
                 <p className="text-5xl leading-none font-bold tracking-[-0.03em] text-orange">
@@ -1225,6 +1233,13 @@ export default function Home() {
                   </span>
                 ))}
               </div>
+              {proj.title === "JR Sportswear" && (
+                <p className="mt-5 max-w-md font-mono text-xs leading-relaxed text-white/60">
+                  Private project — this was paid client work, so the source
+                  code can't be shared. Message me if you'd like a walkthrough
+                  or access.
+                </p>
+              )}
               <div className={`mt-12 flex flex-wrap items-end justify-between gap-5 border-t pt-6 ${proj.dark ? "border-white/15" : "border-ink/10"}`}>
                 <div>
                   <p className="text-2xl leading-none font-bold tracking-[-0.03em] text-orange">
