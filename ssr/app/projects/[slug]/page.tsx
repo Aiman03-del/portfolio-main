@@ -1,5 +1,5 @@
 import {getProjects} from "../../../lib/projects";import {notFound} from "next/navigation";
-export const dynamic="force-dynamic";
+export const revalidate=3600;
 export default async function Detail({params}:{params:Promise<{slug:string}>}){const{slug}=await params;
 const p=(await getProjects()).find(x=>x.slug===slug);if(!p)notFound();
 return(<main className="wrap"><p className="mono">{p.featured?"Featured project":"Project"}</p><h2>{p.title}</h2>

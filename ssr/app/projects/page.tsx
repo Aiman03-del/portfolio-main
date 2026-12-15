@@ -1,5 +1,5 @@
 import {getProjects} from "../../lib/projects";
-export const dynamic="force-dynamic";
+export const revalidate=3600;
 export const metadata={title:"Projects — Aiman Uddin Siam"};
 export default async function Projects(){const all=await getProjects();
 return(<main className="wrap"><p className="mono">All work</p><h2>Projects ({all.length})</h2>

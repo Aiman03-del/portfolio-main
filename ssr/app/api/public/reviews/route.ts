@@ -1,6 +1,6 @@
 import {NextResponse} from "next/server";
 import {sql,ensureReviewsTable} from "@/lib/neon";
-export const dynamic="force-dynamic";
+export const revalidate=3600;
 // Public read-only feed of visible reviews for the main portfolio.
 // No writes here; reviews are managed in /admin.
 export async function GET(){
@@ -11,7 +11,8 @@ export async function GET(){
  return NextResponse.json({reviews},{
   headers:{
    "Access-Control-Allow-Origin":"*",
-   "Cache-Control":"public, s-maxage=60, stale-while-revalidate=300",
+   "Cache-Control":"public, s-maxage=3600, stale-while-revalidate=86400",
+   "CDN-Cache-Control":"public, s-maxage=3600, stale-while-revalidate=86400",
   },
  });
 }

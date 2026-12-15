@@ -1,5 +1,5 @@
 import {getProjects} from "../lib/projects";
-export const dynamic="force-dynamic";
+export const revalidate=3600;
 export default async function Home(){const all=await getProjects();const f=all.filter(p=>p.featured);
 return(<main><section className="hero"><p className="mono">React · Next.js · TypeScript</p>
 <h1>AIMAN<br/>UDDIN <em>SIAM</em></h1><p className="sub">Web developer from Chattogram, Bangladesh. I build fast, clean websites and web apps for businesses.</p>
