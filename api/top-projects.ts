@@ -126,6 +126,7 @@ async function totals(
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("cache-control", "public, s-maxage=3600, stale-while-revalidate=86400");
+  res.setHeader("cdn-cache-control", "public, s-maxage=3600, stale-while-revalidate=86400");
   try {
     const token = await accessToken();
     if (!token) {
