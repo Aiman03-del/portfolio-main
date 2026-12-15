@@ -1240,6 +1240,13 @@ export default function Home() {
                   or access.
                 </p>
               )}
+              {proj.title === "Falcon Warriors" && (
+                <p className="mt-5 max-w-md font-mono text-xs leading-relaxed text-grey">
+                  Private project — this was paid client work, so the source
+                  code can't be shared. Message me if you'd like a walkthrough
+                  or access.
+                </p>
+              )}
               <div className={`mt-12 flex flex-wrap items-end justify-between gap-5 border-t pt-6 ${proj.dark ? "border-white/15" : "border-ink/10"}`}>
                 <div>
                   <p className="text-2xl leading-none font-bold tracking-[-0.03em] text-orange">
