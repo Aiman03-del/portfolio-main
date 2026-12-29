@@ -1187,7 +1187,7 @@ export default function Home() {
             tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
             image: "/projects/gallery/jr-sportswear-1.jpg",
             alt: "JR Sportswear laptop mockup",
-            live: "https://jr-sportswear.vercel.app/",
+            live: "https://jrsportswear.pages.dev/",
             detail: "/projects/jr-sportswear",
             dark: true,
           },
