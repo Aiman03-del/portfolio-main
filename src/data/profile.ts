@@ -69,7 +69,7 @@ export const profileData = {
         { src: "/projects/gallery/jr-sportswear-3.jpg", label: "Custom jersey builder" },
         { src: "/projects/gallery/jr-sportswear-mobile.jpg", label: "On mobile" }
       ],
-      demoUrl: "https://jr-sportswear.vercel.app/",
+      demoUrl: "https://jrsportswear.pages.dev/",
       githubUrl: "https://github.com/Aiman03-del/JR-Sportswear",
       featured: true
     },
